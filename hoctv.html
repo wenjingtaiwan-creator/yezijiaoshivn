@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>越南語學習系統 — 從拼讀到商業對話</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f8f4; --surface:#ffffff; --surface2:#eef4ef;
+  --ink:#182420; --muted:#5c6f65; --line:#182420; --soft-line:#d9e4db;
+  --green:#00a37a; --green-dark:#00795a; --green-soft:#d9f4e8;
+  --coral:#ff6b5e; --amber:#ffb020; --teal:#00b39b; --sky:#3e9bff; --violet:#7c5cff; --pink:#ff5da2;
+  --coral-soft:#ffe7e3; --amber-soft:#fff1d4; --teal-soft:#d8f4ef; --sky-soft:#e1efff; --violet-soft:#eae5ff; --pink-soft:#ffe3ef;
+  --red:#e5483c; --red-soft:#ffe7e3;
+  --radius:22px;
+  --card-shadow:6px 6px 0 rgba(24,36,32,.92);
+  --btn-shadow:0 4px 0 rgba(24,36,32,.92);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10161c; --surface:#1b232c; --surface2:#232f3a;
+    --ink:#f0f5f1; --muted:#a9bab0; --line:#3d4c58; --soft-line:#2c3944;
+    --green:#2ed3a3; --green-dark:#7de8c6; --green-soft:#14382c;
+    --coral-soft:#3d2422; --amber-soft:#3a2f14; --teal-soft:#12332e; --sky-soft:#16283f; --violet-soft:#28204a; --pink-soft:#3a1e2e;
+    --red:#ff8a7a; --red-soft:#3d2422;
+    --card-shadow:6px 6px 0 rgba(0,0,0,.55);
+    --btn-shadow:0 4px 0 rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);line-height:1.65;
+  background:var(--bg);
+  background-image:radial-gradient(var(--soft-line) 1.6px,transparent 1.6px);
+  background-size:26px 26px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.vn{font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif}
+.display{font-family:"Baloo 2","Be Vietnam Pro","Noto Sans TC",sans-serif}
+button,[role="button"],a.btn{min-height:44px}
+a{color:var(--green-dark)}
+::selection{background:var(--amber);color:#182420}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--amber);color:#182420;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:20px;border:2px solid var(--line);box-shadow:3px 3px 0 rgba(24,36,32,.9);transform:rotate(-4deg)}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:800;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;border:2px solid transparent;transition:transform .15s,background .15s}
+.nav a:hover{background:var(--surface);border-color:var(--line);transform:translateY(-2px) rotate(-1deg)}
+.progress-pill{background:var(--surface);border:2px solid var(--line);box-shadow:3px 3px 0 rgba(24,36,32,.9);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.progress-pill .bar{width:64px;height:10px;border-radius:99px;background:var(--surface2);border:1.5px solid var(--line);overflow:hidden}
+.progress-pill .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--green) 0 8px,var(--teal) 8px 16px);border-radius:99px;transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+
+/* ---------- hero ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:26px 16px 0}
+.hero-card{background:linear-gradient(120deg,#ffd23e,#ffb020 45%,#ff8a5c);color:#182420;border:2.5px solid #182420;border-radius:30px;padding:34px 30px 0;position:relative;overflow:hidden;box-shadow:8px 8px 0 rgba(24,36,32,.92)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center;position:relative;z-index:2}
+.hero .kicker{display:inline-block;background:#182420;color:#ffd23e;font-weight:900;font-size:13px;padding:6px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em}
+.hero h1{font-weight:900;font-size:clamp(34px,5.6vw,58px);line-height:1.14;margin:14px 0 12px;letter-spacing:.01em}
+.hero h1 .hl{background:#fff;border:2.5px solid #182420;border-radius:14px;padding:0 12px;display:inline-block;transform:rotate(-1.5deg);box-shadow:4px 4px 0 rgba(24,36,32,.9)}
+.hero p.lead{font-size:16.5px;font-weight:600;max-width:600px;margin:0 0 20px;color:#3d3423}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;border-radius:999px;padding:12px 22px;border:2.5px solid var(--line);cursor:pointer;font-size:15px;font-family:inherit;box-shadow:var(--btn-shadow);transition:transform .12s,box-shadow .12s;background:var(--surface);color:var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(24,36,32,.92)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(24,36,32,.92)}
+.btn-dark{background:#182420;color:#fff;border-color:#182420}
+.btn-white{background:#fff;color:#182420;border-color:#182420}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:var(--surface);color:var(--ink)}
+.btn.is-done{background:var(--amber);color:#182420}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}
+.stat{background:#fff;border:2px solid #182420;border-radius:16px;padding:8px 16px;box-shadow:3px 3px 0 rgba(24,36,32,.9);color:#182420}
+.stat:nth-child(odd){transform:rotate(-1.5deg)} .stat:nth-child(even){transform:rotate(1.5deg)}
+.stat b{font-family:"Baloo 2";font-size:22px;line-height:1.05;margin-right:6px}
+.stat span{font-size:13px;font-weight:800}
+/* progress ring */
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring-card{background:#fff;border:2.5px solid #182420;border-radius:26px;box-shadow:6px 6px 0 rgba(24,36,32,.92);padding:18px 22px;text-align:center;transform:rotate(2deg);color:#182420}
+.ring{position:relative;width:132px;height:132px;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .ring-num{position:absolute;inset:0;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:34px}
+.ring-card p{margin:6px 0 0;font-weight:900;font-size:14px}
+.ring-card small{color:#6b5f45;font-weight:700}
+/* floating letter stickers */
+.sticker{position:absolute;z-index:1;font-family:"Be Vietnam Pro";font-weight:900;background:#fff;color:#182420;border:2.5px solid #182420;border-radius:16px;display:grid;place-items:center;box-shadow:4px 4px 0 rgba(24,36,32,.9);animation:floaty 4.5s ease-in-out infinite}
+.sticker.s1{width:64px;height:64px;font-size:34px;top:22px;right:34%;transform:rotate(-8deg);background:var(--pink-soft)}
+.sticker.s2{width:52px;height:52px;font-size:27px;bottom:74px;right:47%;transform:rotate(7deg);background:var(--sky-soft);animation-delay:.7s}
+.sticker.s3{width:56px;height:56px;font-size:29px;top:96px;left:46%;transform:rotate(5deg);background:var(--teal-soft);animation-delay:1.3s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -10px}}
+/* marquee */
+.marquee{background:#182420;color:#fff;margin:0 -30px;padding:10px 0;overflow:hidden;position:relative;z-index:2}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 26s linear infinite;font-family:"Be Vietnam Pro";font-weight:700;font-size:15px;white-space:nowrap}
+.marquee-track span{padding:0 18px}
+.marquee-track b{color:#ffd23e}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:8px 16px 16px}
+section{scroll-margin-top:92px;margin-top:44px}
+.sec-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-badge{width:58px;height:58px;flex:none;border-radius:19px;border:2.5px solid var(--line);box-shadow:4px 4px 0 rgba(24,36,32,.9);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:24px;color:#182420;transform:rotate(-4deg)}
+.sec-badge.c1{background:var(--coral)} .sec-badge.c2{background:var(--amber)} .sec-badge.c3{background:var(--teal)}
+.sec-badge.c4{background:var(--sky)} .sec-badge.c5{background:var(--violet);color:#fff} .sec-badge.c6{background:var(--pink);color:#fff}
+.sec-head .grow{flex:1;min-width:240px}
+.sec-head h2{font-size:clamp(23px,3.6vw,32px);margin:2px 0 0;line-height:1.25;font-weight:900}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:780px;font-weight:500}
+.level-tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.07em;padding:4px 12px;border-radius:999px;border:2px solid var(--line);transform:rotate(-1.5deg);color:#182420;background:var(--amber)}
+.level-tag.green{background:var(--teal)} .level-tag.red{background:var(--pink);color:#fff}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* ---------- roadmap / learning path ---------- */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.step{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--card-shadow);position:relative;transition:transform .18s}
+.step:hover{transform:translateY(-5px) rotate(-.6deg)}
+.step .num{width:46px;height:46px;border-radius:15px;border:2.5px solid var(--line);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:21px;color:#182420;margin-bottom:12px;transform:rotate(-5deg)}
+.step:nth-child(1) .num{background:var(--coral)} .step:nth-child(2) .num{background:var(--amber)}
+.step:nth-child(3) .num{background:var(--sky)} .step:nth-child(4) .num{background:var(--violet);color:#fff}
+.step h3{margin:0 0 6px;font-size:18px;font-weight:900}
+.step p{margin:0;color:var(--muted);font-size:14px;font-weight:500}
+.step a{font-weight:900;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-top:14px;padding:8px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--ink);box-shadow:0 3px 0 rgba(24,36,32,.9);transition:transform .12s}
+.step a:hover{transform:translateY(-2px)}
+.step .step-check{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:2px dashed var(--soft-line);display:grid;place-items:center;font-weight:900;color:transparent;font-size:15px;transition:all .3s}
+.step.done .step-check{background:var(--green);border:2px solid var(--line);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.quick-tips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.tip{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;box-shadow:3px 3px 0 rgba(24,36,32,.9)}
+.tip b{color:var(--green-dark)}
+.save-note{color:var(--muted);font-size:13px;font-weight:600;margin:12px 2px 0}
+.clear-row{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* ---------- toolbar chips ---------- */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;font-size:14.5px;font-family:inherit;box-shadow:0 3px 0 rgba(24,36,32,.9);transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-2px) rotate(-.5deg)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(24,36,32,.9)}
+.chip.active{background:var(--ink);color:var(--bg)}
+
+/* ---------- alphabet ---------- */
+.alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:13px}
+.alpha-cell{background:var(--surface);border:2px solid var(--line);border-radius:19px;padding:15px 13px;text-align:left;cursor:pointer;box-shadow:4px 4px 0 rgba(24,36,32,.9);color:var(--ink);font-family:inherit;transition:transform .15s;position:relative;overflow:hidden}
+.alpha-cell::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:var(--coral)}
+.alpha-cell:nth-child(6n+2)::before{background:var(--amber)} .alpha-cell:nth-child(6n+3)::before{background:var(--teal)}
+.alpha-cell:nth-child(6n+4)::before{background:var(--sky)} .alpha-cell:nth-child(6n+5)::before{background:var(--violet)}
+.alpha-cell:nth-child(6n)::before{background:var(--pink)}
+.alpha-cell:hover{transform:translateY(-4px) rotate(-1deg)}
+.alpha-cell:active{transform:scale(.96)}
+.alpha-cell.pop{animation:pop .35s cubic-bezier(.34,1.8,.64,1)}
+@keyframes pop{40%{transform:scale(1.09) rotate(1.5deg)}}
+.alpha-cell .letter{font-family:"Baloo 2","Be Vietnam Pro";font-size:34px;font-weight:800;line-height:1.05;margin-top:5px}
+.alpha-cell .ex{font-family:"Be Vietnam Pro";font-weight:800;margin-top:7px;font-size:16px}
+.alpha-cell .zh{color:var(--muted);font-size:13px;font-weight:600}
+.alpha-cell .sound{font-size:12px;color:var(--green-dark);font-weight:800;margin-top:2px}
+.speaker{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--amber);display:inline-grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 3px 0 rgba(24,36,32,.9);transition:transform .12s}
+.speaker:hover{transform:scale(1.12) rotate(-6deg)}
+.speaker:active{transform:scale(.94)}
+.speaker svg{width:18px;height:18px;fill:#182420}
+
+/* ---------- accent switch (north / south) ---------- */
+.accent-switch{display:inline-flex;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);box-shadow:3px 3px 0 rgba(24,36,32,.9);flex:none}
+.accent-switch button{border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:900;font-size:14px;padding:8px 15px;cursor:pointer;min-height:40px;transition:background .15s,color .15s}
+.accent-switch button+button{border-left:2px solid var(--line)}
+.accent-switch button[data-accent-set="north"].active{background:var(--sky);color:#182420}
+.accent-switch button[data-accent-set="south"].active{background:var(--coral);color:#182420}
+.accent-switch.big button{font-size:16.5px;padding:12px 24px;min-height:50px}
+.accent-label{font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.05em}
+.accent-panel{margin-top:26px;background:var(--surface);border:2.5px solid var(--line);border-radius:26px;box-shadow:var(--card-shadow);padding:22px;position:relative;overflow:hidden}
+.accent-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(90deg,var(--sky) 0 50%,var(--coral) 50% 100%)}
+.accent-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.accent-head h2{margin:0;font-size:clamp(21px,3.4vw,28px);font-weight:900}
+.accent-head p{margin:4px 0 0;color:var(--muted);font-weight:500;max-width:640px}
+.accent-head .grow{flex:1;min-width:240px}
+.accent-note{color:var(--muted);font-size:13px;font-weight:600;margin:14px 2px 0}
+.contrast{margin-top:16px;display:grid;gap:10px}
+.contrast-row{display:grid;grid-template-columns:170px 1fr 1fr;gap:10px;align-items:stretch}
+.contrast-word{background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
+.contrast-word .cw{font-family:"Be Vietnam Pro";font-weight:800;font-size:19px;line-height:1.25}
+.contrast-word .cz{color:var(--muted);font-size:13px;font-weight:700}
+.contrast-cell{border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:14.5px;transition:opacity .2s,transform .2s}
+.contrast-cell.north{background:var(--sky-soft)} .contrast-cell.south{background:var(--coral-soft)}
+.contrast-cell .tag{font-weight:900;white-space:nowrap}
+.contrast-cell .desc{flex:1}
+body[data-accent="north"] .contrast-cell.south,body[data-accent="south"] .contrast-cell.north{opacity:.55}
+body[data-accent="north"] .contrast-cell.north,body[data-accent="south"] .contrast-cell.south{transform:rotate(-.4deg) scale(1.015)}
+
+/* ---------- alphabet letter-name buttons ---------- */
+.alpha-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+.alpha-cell{cursor:default}
+.alpha-cell:hover{transform:translateY(-3px) rotate(-.6deg)}
+.alpha-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.letter-name{background:var(--amber);color:#182420;border:2px solid var(--line);border-radius:999px;padding:2px 11px;font-family:"Be Vietnam Pro";font-weight:800;font-size:13.5px;white-space:nowrap;transform:rotate(2deg);margin-top:9px}
+.alpha-ex{margin-top:9px;padding-top:9px;border-top:2px dashed var(--soft-line)}
+.alpha-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.alpha-btn{border:2px solid var(--line);border-radius:13px;padding:8px 2px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;min-height:42px;box-shadow:0 3px 0 rgba(24,36,32,.9);transition:transform .12s;color:#182420;background:#fff;white-space:nowrap}
+.alpha-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(24,36,32,.9)}
+.alpha-btn.letter-btn{background:var(--amber)}
+.alpha-btn.word-btn{background:var(--surface2);color:var(--ink)}
+@media (prefers-color-scheme: dark){.alpha-btn{background:var(--surface2);color:var(--ink)}.alpha-btn.letter-btn{background:var(--amber);color:#182420}}
+
+/* ---------- tones ---------- */
+.tone-stage{text-align:center;padding:26px 20px;background:linear-gradient(135deg,var(--teal-soft),var(--sky-soft))}
+.big-word{font-family:"Baloo 2","Be Vietnam Pro";font-size:clamp(56px,10vw,84px);font-weight:800;line-height:1.05;padding:4px 10px;display:inline-block}
+.big-word.bounce{animation:bounceIn .45s cubic-bezier(.34,1.8,.64,1)}
+@keyframes bounceIn{0%{transform:scale(.6) rotate(-4deg)}60%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
+.tone-btns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.tone-btns .chip{font-size:19px;padding:8px 20px}
+.tone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px;margin-top:16px}
+.tone-card{background:var(--surface);border:2px solid var(--line);border-radius:19px;padding:16px;box-shadow:4px 4px 0 rgba(24,36,32,.9);transition:transform .15s}
+.tone-card:hover{transform:translateY(-4px) rotate(.7deg)}
+.tone-card .mark{font-family:"Baloo 2","Be Vietnam Pro";font-size:36px;font-weight:800;line-height:1}
+.tone-card h4{margin:6px 0 2px;font-size:15px;font-weight:900}
+.tone-card p{margin:0;color:var(--muted);font-size:13px;font-weight:500}
+.pitch{width:100%;height:38px;margin:8px 0 2px}
+.pitch path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pitch .base{stroke:var(--soft-line);stroke-width:2;stroke-dasharray:3 5}
+
+/* ---------- vocab flashcards ---------- */
+.flash-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.flashcard{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:2.5px solid var(--line);border-radius:26px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;cursor:pointer;box-shadow:7px 7px 0 rgba(24,36,32,.92);position:relative;overflow:hidden}
+.flashcard::after{content:"Aa";position:absolute;right:6px;bottom:-34px;font-family:"Baloo 2";font-weight:800;font-size:120px;opacity:.16;transform:rotate(-8deg)}
+.flashcard.flip .flash-inner{animation:flipIn .45s cubic-bezier(.34,1.4,.64,1)}
+@keyframes flipIn{0%{transform:rotateY(88deg) scale(.94)}100%{transform:rotateY(0) scale(1)}}
+.flash-inner{position:relative;z-index:1}
+.flashcard .fw{font-family:"Baloo 2","Be Vietnam Pro";font-size:clamp(38px,6.5vw,58px);font-weight:800;line-height:1.12;text-shadow:3px 3px 0 rgba(24,36,32,.35)}
+.flashcard .fz{font-size:24px;margin-top:12px;font-weight:900;background:#fff;color:#182420;border:2.5px solid #182420;border-radius:14px;padding:4px 20px;display:inline-block;transform:rotate(-1.5deg);box-shadow:3px 3px 0 rgba(24,36,32,.9)}
+.flashcard .fh{font-size:13.5px;margin-top:14px;font-weight:800;opacity:.95}
+.flash-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.flash-actions .btn{border-color:#182420}
+.mastered{margin-top:14px;font-weight:900;font-size:13.5px;background:rgba(24,36,32,.28);padding:5px 16px;border-radius:999px;position:relative;z-index:1}
+.vocab-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:16px}
+.vocab-item{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:3px 3px 0 rgba(24,36,32,.9);transition:transform .14s}
+.vocab-item:hover{transform:translateY(-3px) rotate(-.5deg)}
+.vocab-item .vw{font-family:"Be Vietnam Pro";font-weight:800;font-size:17px}
+.vocab-item .vz{color:var(--muted);font-size:13px;font-weight:600}
+
+/* ---------- dialogue chat ---------- */
+.dialogue{border:2px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;box-shadow:var(--card-shadow)}
+.dialogue+.dialogue{margin-top:16px}
+.dialogue summary{cursor:pointer;padding:17px 20px;font-weight:900;display:flex;gap:12px;align-items:center;list-style:none;min-height:56px;font-size:16.5px}
+.dialogue summary::-webkit-details-marker{display:none}
+.dialogue summary .scene{color:var(--muted);font-weight:600;font-size:13px}
+.dialogue summary .chev{margin-left:auto;font-family:"Baloo 2";font-size:20px;transition:transform .25s;flex:none}
+.dialogue[open ] summary .chev{transform:rotate(180deg)}
+.dialogue .body{padding:4px 18px 20px;background:var(--surface2);border-top:2px dashed var(--soft-line)}
+.line{display:flex;gap:9px;align-items:flex-end;margin-top:12px}
+.line .who{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:14px;color:#182420;background:var(--sky)}
+.line.b{flex-direction:row-reverse}
+.line.b .who{background:var(--pink);color:#fff}
+.line .bubble{max-width:78%;background:var(--surface);border:2px solid var(--line);border-radius:18px 18px 18px 5px;padding:10px 15px;box-shadow:3px 3px 0 rgba(24,36,32,.85)}
+.line.b .bubble{background:var(--green-soft);border-radius:18px 18px 5px 18px;text-align:left}
+.line .vt{font-family:"Be Vietnam Pro";font-weight:700;font-size:16.5px}
+.line .zt{color:var(--muted);font-size:13.5px;font-weight:500}
+
+/* ---------- business ---------- */
+.phrase{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:2px dashed var(--soft-line)}
+.phrase:last-child{border-bottom:none}
+.phrase .pv{font-family:"Be Vietnam Pro";font-weight:800;font-size:16.5px}
+.phrase .pz{color:var(--muted);font-size:14px;font-weight:500}
+.phrase .use{font-size:12px;background:var(--amber);color:#182420;border:2px solid var(--line);padding:2px 11px;border-radius:999px;font-weight:900;white-space:nowrap;transform:rotate(-2deg)}
+.letter-box{background:var(--violet-soft);border:2px dashed var(--violet);border-radius:16px;padding:18px}
+
+/* ---------- quiz ---------- */
+.quiz-q{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:var(--card-shadow)}
+.quiz-q h4{margin:0 0 14px;font-size:17px;font-weight:900}
+.quiz-q h4 .qnum{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:11px;background:var(--pink);color:#fff;border:2px solid var(--line);font-family:"Baloo 2";font-size:16px;margin-right:9px;transform:rotate(-5deg);vertical-align:-6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:11px;text-align:left;border:2px solid var(--line);background:var(--surface2);border-radius:15px;padding:12px 15px;cursor:pointer;font-size:15.5px;color:var(--ink);font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif;font-weight:600;box-shadow:0 3px 0 rgba(24,36,32,.9);transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateY(-2px) rotate(-.4deg)}
+.opt .opt-letter{width:29px;height:29px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:14px}
+.opt.correct{background:var(--green-soft);font-weight:800}
+.opt.correct .opt-letter{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red-soft)}
+.opt.wrong .opt-letter{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:13px;font-weight:800;display:none;background:var(--surface2);border:2px dashed var(--soft-line);border-radius:13px;padding:11px 15px;font-size:14.5px}
+.score-box{text-align:center;padding:28px;margin-top:18px;background:linear-gradient(135deg,var(--amber-soft),var(--pink-soft))}
+.score-box .score{font-size:58px;font-weight:800;font-family:"Baloo 2";line-height:1}
+.note{background:var(--amber-soft);border:2px solid var(--line);border-radius:16px;padding:15px 18px;font-size:14.5px;font-weight:600;box-shadow:4px 4px 0 rgba(24,36,32,.9)}
+footer{max-width:1180px;margin:36px auto 10px;padding:0 16px 34px;color:var(--muted);font-size:13.5px;font-weight:500;text-align:center}
+.teacher h3{font-size:21px;font-weight:900}
+.teacher .tip-card{border-radius:18px;padding:18px;border:2px solid var(--line);color:#182420}
+.teacher .tip-card:nth-child(1){background:var(--coral-soft);transform:rotate(-.8deg)}
+.teacher .tip-card:nth-child(2){background:var(--teal-soft);transform:rotate(.8deg)}
+.teacher .tip-card:nth-child(3){background:var(--sky-soft);transform:rotate(-.8deg)}
+.teacher .tip-card b{font-size:16.5px}
+.teacher .tip-card p{color:#43524a;margin:5px 0 0;font-weight:500;font-size:14.5px}
+@media (prefers-color-scheme: dark){.teacher .tip-card{color:var(--ink)}.teacher .tip-card p{color:var(--muted)}}
+
+/* ---------- mobile bottom nav ---------- */
+.bottom-nav{display:none}
+@media(max-width:900px){
+  .path{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.flash-wrap{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .ring-wrap{align-items:flex-start}
+  .ring-card{display:flex;align-items:center;gap:16px;text-align:left;padding:14px 20px}
+  .ring{width:84px;height:84px;flex:none}
+  .ring .ring-num{font-size:24px}
+  .sticker.s1{right:8px;top:14px} .sticker.s2{display:none} .sticker.s3{left:auto;right:96px;top:auto;bottom:120px}
+  .nav{display:none}
+  .opts{grid-template-columns:1fr}
+  body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--surface);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 rgba(24,36,32,.92);padding:8px 6px;justify-content:space-around}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:900;padding:5px 8px;border-radius:15px;min-width:54px}
+  .bottom-nav a .ic{font-family:"Baloo 2","Be Vietnam Pro";font-size:19px;font-weight:800;line-height:1.15;width:36px;height:30px;display:grid;place-items:center;border-radius:11px;border:2px solid var(--line);color:#182420}
+  .bottom-nav a:nth-child(1) .ic{background:var(--coral)} .bottom-nav a:nth-child(2) .ic{background:var(--amber)}
+  .bottom-nav a:nth-child(3) .ic{background:var(--teal)} .bottom-nav a:nth-child(4) .ic{background:var(--sky)}
+  .bottom-nav a:nth-child(5) .ic{background:var(--pink);color:#fff}
+  .bottom-nav a:active{transform:scale(.93)}
+}
+@media(max-width:720px){
+  .contrast-row{grid-template-columns:1fr 1fr}
+  .contrast-word{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}
+  .contrast-cell{flex-wrap:wrap}
+  section{scroll-margin-top:150px}
+}
+@media(max-width:520px){
+  .path{grid-template-columns:1fr}
+  .hero-card{padding:24px 18px 0}
+  .marquee{margin:0 -18px}
+  .alpha-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  .alpha-btn{font-size:12.5px}
+  .brand small{display:none}
+  .progress-pill .bar{display:none}
+  .accent-label{display:none}
+  .accent-switch button{padding:8px 12px}
+  .accent-switch.big button{padding:12px 18px}
+  .line .bubble{max-width:82%}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .sticker,.marquee-track{animation:none}
+  .flashcard.flip .flash-inner,.big-word.bounce,.alpha-cell.pop{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body data-accent="north">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">Vi</div><div>越南語學習系統<small>TIẾNG VIỆT ONLINE • 給學生的自學教室</small></div></div>
+    <nav class="nav" aria-label="課程導覽">
+      <a href="#alphabet">拼讀</a><a href="#tones">聲調</a><a href="#vocab">單字</a><a href="#dialogue">對話</a><a href="#business">商業</a><a href="#quiz">測驗</a>
+    </nav>
+    <span class="accent-label">口音</span>
+    <div class="accent-switch" role="group" aria-label="口音模式切換">
+      <button type="button" data-accent-set="north" class="active" aria-pressed="true">北越</button>
+      <button type="button" data-accent-set="south" aria-pressed="false">南越</button>
+    </div>
+    <div class="progress-pill" id="progressPill"><span id="progressText">進度 0 / 6</span><span class="bar"><i id="progressBar"></i></span></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-card">
+    <div class="sticker s1" aria-hidden="true">ă</div>
+    <div class="sticker s2" aria-hidden="true">ê</div>
+    <div class="sticker s3" aria-hidden="true">ô</div>
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">⚡ 每天 15 分鐘，開口說越南語</span>
+        <h1>從拼讀開始，<br>一路說到<span class="hl">商業場合！</span></h1>
+        <p class="lead">不用安裝、打開就能學。點字母聽發音、點卡片翻單字、跟著聊天泡泡練對話——像玩遊戲一樣，一關一關往前衝。</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" id="continueBtn" href="#alphabet">▶ 從第一課開始</a>
+          <a class="btn btn-white" href="#quiz">直接挑戰測驗</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>29</b><span>字母拼讀</span></div>
+          <div class="stat"><b>6</b><span>聲調</span></div>
+          <div class="stat"><b>72+</b><span>單字卡</span></div>
+          <div class="stat"><b>5</b><span>情境對話</span></div>
+          <div class="stat"><b>18</b><span>商業句</span></div>
+        </div>
+      </div>
+      <div class="ring-wrap">
+        <div class="ring-card">
+          <div class="ring">
+            <svg width="100%" height="100%" viewBox="0 0 132 132" aria-hidden="true">
+              <circle cx="66" cy="66" r="56" fill="none" stroke="#f0e3c8" stroke-width="15"/>
+              <circle id="ringArc" cx="66" cy="66" r="56" fill="none" stroke="#00a37a" stroke-width="15" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset .7s cubic-bezier(.34,1.4,.64,1)"/>
+            </svg>
+            <div class="ring-num" id="ringNum">0%</div>
+          </div>
+          <div><p id="ringLabel">還沒開始，出發吧！</p><small>完成 6 課，集滿進度圈</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ACCENT MODE -->
+  <section class="accent-panel" aria-label="口音模式">
+    <div class="accent-head">
+      <div class="grow">
+        <h2>🗣️ 口音模式：<span id="accentTitle">北越（河內）</span></h2>
+        <p>全站所有發音（字母、單字、對話、商業句）都會跟著這個模式走。切換時會播一句範例，聽聽差別在哪。</p>
+      </div>
+      <div class="accent-switch big" role="group" aria-label="口音模式切換">
+        <button type="button" data-accent-set="north" class="active" aria-pressed="true">北越</button>
+        <button type="button" data-accent-set="south" aria-pressed="false">南越</button>
+      </div>
+    </div>
+    <div class="contrast" aria-label="南北越發音對照">
+      <div class="contrast-row">
+        <div class="contrast-word"><span class="cw vn">gia đình</span><span class="cz">家庭（d / gi）</span></div>
+        <div class="contrast-cell north"><span class="tag">北越</span><span class="desc">d、gi 近似「ㄗ」</span><button class="speaker" type="button" data-speak-accent="north" data-text="gia đình" aria-label="用北越口音播放 gia đình"></button></div>
+        <div class="contrast-cell south"><span class="tag">南越</span><span class="desc">d、gi 近似「ㄧㄚ」（y）</span><button class="speaker" type="button" data-speak-accent="south" data-text="gia đình" aria-label="用南越口音播放 gia đình"></button></div>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-word"><span class="cw vn">ra</span><span class="cz">出去（r）</span></div>
+        <div class="contrast-cell north"><span class="tag">北越</span><span class="desc">r 近似「ㄗ」，同 d / gi</span><button class="speaker" type="button" data-speak-accent="north" data-text="ra" aria-label="用北越口音播放 ra"></button></div>
+        <div class="contrast-cell south"><span class="tag">南越</span><span class="desc">r 捲舌，近似英文 r</span><button class="speaker" type="button" data-speak-accent="south" data-text="ra" aria-label="用南越口音播放 ra"></button></div>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-word"><span class="cw vn">sách</span><span class="cz">書（s 與尾音 -ch）</span></div>
+        <div class="contrast-cell north"><span class="tag">北越</span><span class="desc">s 同 x；尾音 -ch</span><button class="speaker" type="button" data-speak-accent="north" data-text="sách" aria-label="用北越口音播放 sách"></button></div>
+        <div class="contrast-cell south"><span class="tag">南越</span><span class="desc">s 翹舌；尾音近 -t（sát）</span><button class="speaker" type="button" data-speak-accent="south" data-text="sách" aria-label="用南越口音播放 sách"></button></div>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-word"><span class="cw vn">trường</span><span class="cz">學校（tr）</span></div>
+        <div class="contrast-cell north"><span class="tag">北越</span><span class="desc">tr 近似 ch</span><button class="speaker" type="button" data-speak-accent="north" data-text="trường" aria-label="用北越口音播放 trường"></button></div>
+        <div class="contrast-cell south"><span class="tag">南越</span><span class="desc">tr 翹舌，和 ch 不同</span><button class="speaker" type="button" data-speak-accent="south" data-text="trường" aria-label="用南越口音播放 trường"></button></div>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-word"><span class="cw vn">anh</span><span class="cz">哥哥（尾音 -nh）</span></div>
+        <div class="contrast-cell north"><span class="tag">北越</span><span class="desc">尾音 -nh 清楚</span><button class="speaker" type="button" data-speak-accent="north" data-text="anh" aria-label="用北越口音播放 anh"></button></div>
+        <div class="contrast-cell south"><span class="tag">南越</span><span class="desc">近似 ăn（-nh 變 -n）</span><button class="speaker" type="button" data-speak-accent="south" data-text="anh" aria-label="用南越口音播放 anh"></button></div>
+      </div>
+      <div class="contrast-row">
+        <div class="contrast-word"><span class="cw vn">mã</span><span class="cz">馬／代碼（ngã 聲）</span></div>
+        <div class="contrast-cell north"><span class="tag">北越</span><span class="desc">ngã 是獨立聲調，和 hỏi 不同</span><button class="speaker" type="button" data-speak-accent="north" data-text="mã" aria-label="用北越口音播放 mã"></button></div>
+        <div class="contrast-cell south"><span class="tag">南越</span><span class="desc">ngã 常和 hỏi 合併，近似 mả</span><button class="speaker" type="button" data-speak-accent="south" data-text="mã" aria-label="用南越口音播放 mã"></button></div>
+      </div>
+    </div>
+    <p class="accent-note">發音由裝置的越南語語音合成。若裝置只有一種越南語聲音，系統會以拼寫轉換呈現主要口音差異（d/gi、s/tr、ngã 聲與 -ch/-nh 尾音）；細微的捲舌與音色仍以老師示範為準。口音選擇會和進度一起保存在這台裝置上。</p>
+  </section>
+
+  <!-- LEARNING PATH -->
+  <section aria-label="學習地圖">
+    <div class="path">
+      <div class="step" data-step="alphabet"><span class="step-check">✓</span><div class="num">1</div><h3>入門拼讀</h3><p>字母、母音、子音與拼讀規則，先會唸，才會記。</p><a href="#alphabet">開始拼讀 →</a></div>
+      <div class="step" data-step="tones"><span class="step-check">✓</span><div class="num">2</div><h3>聲調與發音</h3><p>聲調錯，意思就全錯。用 ma 的六種唸法一次搞懂。</p><a href="#tones">練聲調 →</a></div>
+      <div class="step" data-step="dialogue"><span class="step-check">✓</span><div class="num">3</div><h3>日常對話</h3><p>打招呼、買東西、問路、點餐，學完馬上能開口。</p><a href="#dialogue">練對話 →</a></div>
+      <div class="step" data-step="business"><span class="step-check">✓</span><div class="num">4</div><h3>商業越南語</h3><p>會議、接待、談判、書信，工作場合的正式說法。</p><a href="#business">學商業用語 →</a></div>
+    </div>
+    <div class="quick-tips">
+      <span class="tip">🗣️ 上方切換 <b>北越／南越</b> 口音</span>
+      <span class="tip">🎧 點 <b>黃色喇叭</b> 就能聽發音</span>
+      <span class="tip">🃏 單字卡 <b>點一下翻面</b></span>
+      <span class="tip">🏁 學完一課按 <b>標記完成</b> 集進度</span>
+    </div>
+    <p class="save-note">進度和測驗成績會自動保存在這台裝置的這個瀏覽器裡，關掉頁面再回來還在；換裝置或換瀏覽器會重新開始。建議戴耳機跟著唸出聲，效果最好。</p>
+    <div class="clear-row"><button class="btn btn-outline" id="clearProgress" type="button" style="min-height:40px;padding:8px 16px;font-size:13px">清除已保存的進度</button></div>
+  </section>
+
+  <!-- ALPHABET -->
+  <section id="alphabet">
+    <div class="sec-head"><div class="sec-badge c1">01</div><div class="grow"><span class="level-tag green">LEVEL 1 • 入門</span><h2>字母與拼讀 <span class="vn">Bảng chữ cái</span></h2><p>越南語用拉丁字母書寫，共 29 個字母。沒有 f、j、w、z（只出現在外來語）。每張卡有兩個按鈕：<b>唸字母</b>聽字母本身的名稱（例如 b 唸 bờ），<b>唸例字</b>聽用這個字母開頭的單字。先唸字母、再唸例字，跟著各唸一次！</p></div><button class="btn btn-green" data-complete="alphabet">標記完成 ✓</button></div>
+    <div class="toolbar" role="tablist" aria-label="字母篩選">
+      <button class="chip active" data-filter="all">全部 29 個</button>
+      <button class="chip" data-filter="vowel">母音（12）</button>
+      <button class="chip" data-filter="consonant">子音（17）</button>
+      <button class="chip" id="playAllLetters" type="button">▶ 連續唸 29 個字母名稱</button>
+    </div>
+    <div class="alpha-grid" id="alphaGrid"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><h3 style="margin-top:0;font-weight:900">🧩 拼讀三步驟</h3><ol style="margin:0;padding-left:20px;font-weight:500"><li><b>先唸母音</b>：越南語每個音節都有一個主要母音，先找到它。</li><li><b>再拼聲母</b>：把前面的子音輕輕帶入母音，例如 b + a = <span class="vn"><b>ba</b></span>（三／爸爸，依聲調而定）。</li><li><b>最後加聲調</b>：聲調符號標在主要母音上，例如 <span class="vn"><b>bà</b></span>（奶奶／女士）。</li></ol><p style="color:var(--muted);margin-bottom:0;font-weight:500">小提醒：越南語是「一字一音節」，看到長詞先拆音節，一個一個唸就不難。</p></div>
+      <div class="card"><h3 style="margin-top:0;font-weight:900">⚠️ 最容易混淆的字母（<span id="confuseAccent">北越</span>唸法）</h3><ul id="confuseList" style="margin:0;padding-left:20px;font-weight:500"></ul></div>
+    </div>
+  </section>
+
+  <!-- TONES -->
+  <section id="tones">
+    <div class="sec-head"><div class="sec-badge c2">02</div><div class="grow"><span class="level-tag green">LEVEL 1 • 入門</span><h2>六個聲調 <span class="vn">Sáu thanh điệu</span></h2><p>同樣是 ma，聲調不同，意思完全不同。看曲線、聽聲音、跟著唸——這是越南語最重要的基本功。</p></div><button class="btn btn-green" data-complete="tones">標記完成 ✓</button></div>
+    <div class="card tone-stage">
+      <div class="big-word vn" id="toneWord">ma</div>
+      <div class="tone-btns" id="toneBtns"></div>
+      <p style="color:var(--muted);font-weight:700;margin-bottom:0" id="toneExplain">點上面的聲調按鈕，聽聽看同一個 ma 怎麼變。</p>
+    </div>
+    <div class="note" id="toneAccentNote" style="margin-top:16px"></div>
+    <div class="tone-grid" id="toneGrid"></div>
+  </section>
+
+  <!-- VOCAB -->
+  <section id="vocab">
+    <div class="sec-head"><div class="sec-badge c3">03</div><div class="grow"><span class="level-tag">LEVEL 2 • 基礎</span><h2>主題單字卡 <span class="vn">Từ vựng</span></h2><p>選主題、點卡片翻面、聽發音跟讀。會了就按「我會了」衝下一張，用隨機抽卡快速複習！</p></div><button class="btn btn-green" data-complete="vocab">標記完成 ✓</button></div>
+    <div class="toolbar" id="vocabTabs"></div>
+    <div class="flash-wrap">
+      <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="單字卡，點按翻面">
+        <div class="flash-inner">
+          <div class="fw vn" id="flashWord">Xin chào</div>
+          <div><span class="fz" id="flashZh" style="display:none">你好</span></div>
+          <div class="fh" id="flashHint">點卡片看中文</div>
+        </div>
+        <div class="flash-actions">
+          <button class="btn btn-white" id="flashSpeak">🎧 聽發音</button>
+          <button class="btn btn-dark" id="flashKnow">我會了 ✓</button>
+          <button class="btn btn-white" id="flashShuffle">🎲 隨機抽</button>
+          <button class="btn btn-white" id="flashNext">下一張 →</button>
+        </div>
+        <div class="mastered" id="masteredCount">本次已掌握 0 張</div>
+      </div>
+      <div class="card"><h3 style="margin-top:0;font-weight:900">🔢 數字 0–10 先背起來</h3><p style="color:var(--muted);margin-top:0;font-weight:500">買東西、講電話、報時間都用得到，點了就唸。</p><div id="numbers" style="display:flex;flex-wrap:wrap;gap:8px"></div><h3 style="font-weight:900">量詞小提醒</h3><p style="margin-bottom:0;color:var(--muted);font-weight:500">越南語和中文一樣有量詞：人用 <span class="vn"><b>người</b></span>、東西常用 <span class="vn"><b>cái</b></span>、動物用 <span class="vn"><b>con</b></span>。例如 <span class="vn">ba người</span>＝三個人。</p></div>
+    </div>
+    <div class="vocab-list" id="vocabList"></div>
+  </section>
+
+  <!-- DIALOGUE -->
+  <section id="dialogue">
+    <div class="sec-head"><div class="sec-badge c4">04</div><div class="grow"><span class="level-tag">LEVEL 2–3 • 會話</span><h2>日常對話 <span class="vn">Hội thoại</span></h2><p>像聊天一樣逐句聽、逐句跟讀。先播整段，再遮住中文自己唸一次，就是最好的練習。</p></div><button class="btn btn-green" data-complete="dialogue">標記完成 ✓</button></div>
+    <div id="dialogueList"></div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section id="business">
+    <div class="sec-head"><div class="sec-badge c5">05</div><div class="grow"><span class="level-tag red">LEVEL 4 • 商業</span><h2>商業越南語 <span class="vn">Thương mại</span></h2><p>正式場合要用敬語：稱呼對方用 Ông（先生）／Bà（女士）／Anh（兄）／Chị（姊），自稱 em 或 tôi，並多用 xin、vui lòng、cảm ơn 讓語氣更得體。</p></div><button class="btn btn-green" data-complete="business">標記完成 ✓</button></div>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0;font-weight:900">🤝 會議與接待</h3><div id="bizMeet"></div></div>
+      <div class="card"><h3 style="margin-top:0;font-weight:900">💼 談判與合作</h3><div id="bizDeal"></div></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><h3 style="margin-top:0;font-weight:900">商業單字</h3><div class="vocab-list" id="bizWords" style="grid-template-columns:1fr 1fr;margin-top:0"></div></div>
+      <div class="card"><h3 style="margin-top:0;font-weight:900">✉️ 商務書信範本（E-mail）</h3>
+        <div class="letter-box vn">
+          <p style="margin:0 0 8px"><b>Kính gửi Anh/Chị …,</b></p>
+          <p style="margin:0 0 8px">Tôi là … đến từ Đài Loan. Tôi viết thư này để giới thiệu về công ty của chúng tôi và mong muốn hợp tác với quý công ty trong thời gian tới.</p>
+          <p style="margin:0 0 8px">Xin vui lòng cho chúng tôi biết thời gian thuận tiện để trao đổi thêm.</p>
+          <p style="margin:0">Trân trọng cảm ơn,<br><b>…</b></p>
+        </div>
+        <p style="color:var(--muted);margin-bottom:0;font-weight:500">中文大意：敬啟者您好，我是來自台灣的…，寫信是想介紹我們公司，並希望日後能與貴公司合作。請告知您方便進一步討論的時間。謹致謝意。</p>
+        <button class="btn btn-green" id="speakEmail" style="margin-top:12px">🎧 朗讀整封信</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="sec-head"><div class="sec-badge c6">06</div><div class="grow"><span class="level-tag red">檢測 • KIỂM TRA</span><h2>綜合測驗 <span class="vn">Kiểm tra</span></h2><p>共 8 題，涵蓋拼讀、聲調、單字與對話。點了馬上知道對錯，衝滿分！</p></div><button class="btn btn-green" data-complete="quiz">標記完成 ✓</button></div>
+    <div id="quizList"></div>
+    <div class="card score-box"><div class="score" id="scoreNum">– / 8</div><p id="scoreText" style="color:var(--muted);font-weight:700">完成全部題目後，這裡會顯示你的成績。</p><button class="btn btn-green" id="resetQuiz">↻ 重新作答</button></div>
+  </section>
+
+  <section>
+    <div class="teacher">
+      <h3 style="margin-top:0">💡 給同學的快速學習訣竅</h3>
+      <div class="grid3">
+        <div class="tip-card"><b>⏱️ 每天 15 分鐘</b><p>不要一次背很多。每天一個主題、跟讀 10 句，比週末一次讀三小時更有效。</p></div>
+        <div class="tip-card"><b>🎧 先聽再唸</b><p>每句先點發音聽兩遍，第三遍再跟著唸出聲，並錄下來和原音比較聲調。</p></div>
+        <div class="tip-card"><b>🌱 錯了沒關係</b><p>聲調是慢慢練出來的耳朵。測驗答錯就回該課重聽一次，第二次就聽得出來。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>越南語學習系統 • 拼讀、聲調、日常對話與商業用語 • 可切換北越／南越口音模式；字母卡可單獨聽字母名稱，也可聽例字。發音使用裝置內建語音合成（越南語 vi-VN），若無聲音，請確認裝置已安裝越南語語音或改用 Chrome 瀏覽器開啟。</footer>
+
+<nav class="bottom-nav" aria-label="快速導覽">
+  <a href="#alphabet"><span class="ic">ă</span>拼讀</a>
+  <a href="#tones"><span class="ic">á</span>聲調</a>
+  <a href="#vocab"><span class="ic">Aa</span>單字</a>
+  <a href="#dialogue"><span class="ic">💬</span>對話</a>
+  <a href="#quiz"><span class="ic">★</span>測驗</a>
+</nav>
+
+<script>
+/* ---------- TTS with north / south accent mode ---------- */
+var accent='north'; /* 'north' = 北越（河內）, 'south' = 南越（胡志明市） */
+/* Most devices ship a single vi-VN voice, so the accent is also carried by a
+   spelling transform that any Vietnamese voice reads with the target sound:
+   south: d/gi -> y, ngã -> hỏi, final -ch -> -t, -nh -> -n (anh -> ăn, mình -> mừn)
+   north: tr -> ch, s -> x (both pairs share one sound in Hanoi speech) */
+function transformSyllable(raw,acc){
+  var lead='',trail='',s=raw,m;
+  m=s.match(/^[^A-Za-zÀ-ỹĐđ]+/); if(m){lead=m[0]; s=s.slice(lead.length);}
+  m=s.match(/[^A-Za-zÀ-ỹĐđ]+$/); if(m){trail=m[0]; s=s.slice(0,s.length-trail.length);}
+  if(!s) return raw;
+  var cap=s.charAt(0)===s.charAt(0).toUpperCase()&&s.charAt(0)!==s.charAt(0).toLowerCase();
+  var t=s.toLowerCase().normalize('NFD');
+  if(acc==='south'){
+    t=t.replace(/\u0303/g,'\u0309');
+    t=t.replace(/a([\u0300\u0301\u0309\u0303\u0323]?)nh$/,'a\u0306$1n');
+    t=t.replace(/i([\u0300\u0301\u0309\u0303\u0323]?)nh$/,'u\u031b$1n');
+    t=t.replace(/e([\u0300\u0301\u0309\u0303\u0323]?)\u0302([\u0300\u0301\u0309\u0303\u0323]?)nh$/,'o\u031b$1$2n');
+    t=t.replace(/nh$/,'n');
+    t=t.replace(/ch$/,'t');
+    t=t.replace(/^gi(?=[aeiouy]|[\u0300\u0301\u0309\u0303\u0323]|$)/,'y');
+    t=t.replace(/^d/,'y');
+  }else{
+    t=t.replace(/^tr/,'ch');
+    t=t.replace(/^s/,'x');
+  }
+  t=t.normalize('NFC');
+  if(cap) t=t.charAt(0).toUpperCase()+t.slice(1);
+  return lead+t+trail;
+}
+function transformForAccent(text,acc){
+  return String(text).split(/(\s+|\/)/).map(function(part){
+    if(!part||/^\s+$/.test(part)||part==='/') return part;
+    return transformSyllable(part,acc);
+  }).join('');
+}
+function pickVoice(acc){
+  var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('vi')===0});
+  if(!vs.length) return null;
+  var hints=acc==='north'
+    ?['namminh','nam minh','hanoi','ha noi','hà nội','northern','miền bắc']
+    :['hoaimy','hoai my','linh','saigon','sai gon','sài gòn','southern','miền nam'];
+  for(var i=0;i<vs.length;i++){
+    var name=(vs[i].name||'').toLowerCase();
+    for(var j=0;j<hints.length;j++){ if(name.indexOf(hints[j])>-1) return vs[i]; }
+  }
+  return vs[0];
+}
+function makeUtterance(text,acc){
+  var u=new SpeechSynthesisUtterance(transformForAccent(text,acc||accent));
+  u.lang='vi-VN'; u.rate=0.82;
+  var v=pickVoice(acc||accent); if(v) u.voice=v;
+  return u;
+}
+function speak(text,acc){
+  try{
+    speechSynthesis.cancel();
+    speechSynthesis.speak(makeUtterance(text,acc));
+  }catch(e){}
+}
+if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}; }
+var speakerSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+function spkBtn(text){
+  var b=document.createElement('button'); b.className='speaker'; b.setAttribute('aria-label','播放發音：'+text); b.innerHTML=speakerSVG;
+  b.addEventListener('click',function(e){e.stopPropagation(); speak(text)}); return b;
+}
+var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){
+  if(reduceMotion) return;
+  var colors=['#ff6b5e','#ffb020','#00b39b','#3e9bff','#7c5cff','#ff5da2'];
+  for(var i=0;i<28;i++){
+    var s=document.createElement('span');
+    var size=7+Math.random()*8;
+    s.style.cssText='position:fixed;z-index:99;pointer-events:none;left:50%;top:38%;width:'+size+'px;height:'+size+'px;border-radius:'+(Math.random()>.5?'50%':'3px')+';background:'+colors[i%colors.length];
+    document.body.appendChild(s);
+    var ang=Math.random()*Math.PI*2, dist=120+Math.random()*220;
+    var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist-90;
+    var anim=s.animate([
+      {transform:'translate(0,0) rotate(0deg)',opacity:1},
+      {transform:'translate('+dx+'px,'+(dy+260)+'px) rotate('+(Math.random()*540-270)+'deg)',opacity:0}
+    ],{duration:950+Math.random()*550,easing:'cubic-bezier(.17,.67,.35,1)'});
+    anim.onfinish=(function(el){return function(){el.remove()}})(s);
+  }
+}
+
+/* ---------- Marquee ---------- */
+(function(){
+  var phrases=[['Xin chào','你好'],['Cảm ơn','謝謝'],['Bao nhiêu tiền?','多少錢'],['Rất vui được gặp bạn','很高興認識你'],['Hẹn gặp lại','下次見'],['Chúc bạn thành công','祝你成功'],['Tôi học tiếng Việt','我學越南語'],['Ngon lắm!','很好吃']];
+  var html=phrases.map(function(p){return '<span><b>'+p[0]+'</b> · '+p[1]+'</span><span>✦</span>'}).join('');
+  document.getElementById('marqueeTrack').innerHTML=html+html;
+})();
+
+/* ---------- Progress (saved on this device / browser) ---------- */
+var STORAGE_KEY='vn-learning-progress-v1';
+var done={};
+var answers={};
+function loadProgress(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    var data=JSON.parse(raw);
+    if(data&&typeof data==='object'){
+      if(data.accent==='north'||data.accent==='south') accent=data.accent;
+      if(data.done&&typeof data.done==='object') done=data.done;
+      if(data.answers&&typeof data.answers==='object'){
+        Object.keys(data.answers).forEach(function(k){
+          var v=data.answers[k];
+          if(typeof v==='number') answers[k]=v;
+        });
+      }
+    }
+  }catch(e){}
+}
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({done:done,answers:answers,accent:accent,savedAt:Date.now()}));
+  }catch(e){}
+}
+function clearSavedProgress(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+}
+loadProgress();
+var totalDone=6;
+var LESSON_ORDER=[
+  ['alphabet','第一課・字母拼讀'],['tones','第二課・六個聲調'],['vocab','第三課・主題單字'],
+  ['dialogue','第四課・日常對話'],['business','第五課・商業越南語'],['quiz','第六課・綜合測驗']
+];
+function refreshProgress(){
+  var n=Object.keys(done).filter(function(k){return done[k]}).length;
+  var pct=Math.round(n/totalDone*100);
+  document.getElementById('progressText').textContent='進度 '+n+' / '+totalDone;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('ringNum').textContent=pct+'%';
+  document.getElementById('ringArc').style.strokeDashoffset=(351.9*(1-n/totalDone)).toFixed(1);
+  document.getElementById('ringLabel').textContent=
+    n===0?'還沒開始，出發吧！':n===totalDone?'全部完成，太厲害了！🎉':n>=4?'快到終點了，衝啊！':'很好的開始，繼續加油！';
+  var next=null;
+  for(var i=0;i<LESSON_ORDER.length;i++){ if(!done[LESSON_ORDER[i][0]]){ next=LESSON_ORDER[i]; break; } }
+  var btn=document.getElementById('continueBtn');
+  if(next){ btn.href='#'+next[0]; btn.textContent=(n===0?'▶ 從第一課開始':'▶ 繼續學習：'+next[1]); }
+  else{ btn.href='#quiz'; btn.textContent='🏆 全部完成！再挑戰一次測驗'; }
+  document.querySelectorAll('[data-step]').forEach(function(el){
+    el.classList.toggle('done',!!done[el.getAttribute('data-step')]);
+  });
+}
+function syncCompleteButtons(){
+  document.querySelectorAll('[data-complete]').forEach(function(btn){
+    var key=btn.getAttribute('data-complete');
+    var isDone=!!done[key];
+    btn.textContent=isDone?'已完成 ✓（點按取消）':'標記完成 ✓';
+    btn.classList.toggle('is-done',isDone);
+  });
+}
+document.querySelectorAll('[data-complete]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var key=btn.getAttribute('data-complete'); done[key]=!done[key];
+    if(!done[key]) delete done[key]; else confetti();
+    saveProgress(); syncCompleteButtons(); refreshProgress();
+  });
+});
+
+/* ---------- Alphabet ---------- */
+var ALPHABET=[
+ ['a','vowel','a 長音，嘴張大','cá','魚'],['ă','vowel','a 短音，快而短（a ngắn）','ăn','吃'],['â','vowel','â 短音，近似短促的 ơ','ân','恩'],
+ ['b','consonant','b，近似ㄅ','ba','三'],['c','consonant','k，近似ㄍ/ㄎ','cá','魚'],['d','consonant','北部近似ㄗ','da','皮膚'],
+ ['đ','consonant','d，近似ㄉ','đi','去'],['e','vowel','e，近似ㄝ','em','弟妹／我（自稱）'],['ê','vowel','ê，嘴較閉的ㄝ','đêm','夜晚'],
+ ['g','consonant','g，喉音近似ㄍ','gà','雞'],['h','consonant','h，近似ㄏ','hoa','花'],['i','vowel','i，近似ㄧ','đi','去'],
+ ['k','consonant','k，只接 e ê i','kem','冰淇淋'],['l','consonant','l，近似ㄌ','lá','葉子'],['m','consonant','m，近似ㄇ','mẹ','媽媽'],
+ ['n','consonant','n，近似ㄋ','năm','五／年'],['o','vowel','o，圓唇短音','con','孩子／動物量詞'],['ô','vowel','ô，圓唇長音','cô','姑姑／老師（女）'],
+ ['ơ','vowel','ơ，近似ㄜ長音','cơm','飯'],['p','consonant','p，近似ㄆ，較少見','pin','電池'],['q','consonant','q，只和 u 組成 qu','quê','故鄉'],
+ ['r','consonant','r，北部近似ㄖ/ㄗ','ra','出去'],['s','consonant','s，近似ㄒ/ㄙ','sách','書'],['t','consonant','t，近似ㄉ送氣','tay','手'],
+ ['u','vowel','u，近似ㄨ','uống','喝'],['ư','vowel','ư，嘴角拉開的ㄜ','thư','信'],['v','consonant','v，近似ㄩ/ㄪ','về','回來'],
+ ['x','consonant','x，近似ㄒ','xe','車'],['y','vowel','y，同 i 的長寫法','yêu','愛']
+];
+/* Letter names as recited in Vietnamese (b -> bờ, ă -> á, â -> ớ, x -> ích xì) */
+var LETTER_NAME={
+  'a':'a','ă':'á','â':'ớ','b':'bờ','c':'cờ','d':'dờ','đ':'đờ','e':'e','ê':'ê','g':'gờ','h':'hờ',
+  'i':'i ngắn','k':'ca','l':'lờ','m':'mờ','n':'nờ','o':'o','ô':'ô','ơ':'ơ','p':'pờ','q':'quy',
+  'r':'rờ','s':'sờ','t':'tờ','u':'u','ư':'ư','v':'vờ','x':'ích xì','y':'i dài'
+};
+var LETTER_DESC_ACCENT={
+  'd':{north:'d，北部近似「ㄗ」（z）',south:'d，南部近似「ㄧ」（y）'},
+  'r':{north:'r，北部近似「ㄗ」（z）',south:'r，南部捲舌，近似英文 r'},
+  's':{north:'s，北部同 x，唸 s',south:'s，南部翹舌，和 x 不同'},
+  'v':{north:'v，上齒輕咬下唇',south:'v，正式唸 v，口語常近似 y'},
+  'x':{north:'x，同北部 s',south:'x，唸 s，不翹舌'}
+};
+var alphaGrid=document.getElementById('alphaGrid');
+var currentAlphaFilter='all';
+function renderAlpha(filter){
+  currentAlphaFilter=filter;
+  alphaGrid.innerHTML='';
+  ALPHABET.filter(function(a){return filter==='all'||a[1]===filter}).forEach(function(a){
+    var letter=a[0], name=LETTER_NAME[letter]||letter;
+    var desc=(LETTER_DESC_ACCENT[letter]&&LETTER_DESC_ACCENT[letter][accent])||a[2];
+    var cell=document.createElement('div'); cell.className='alpha-cell';
+    cell.innerHTML=
+      '<div class="alpha-top"><div class="letter vn">'+letter+'</div><span class="letter-name vn" title="字母名稱">'+name+'</span></div>'+
+      '<div class="sound">'+desc+'</div>'+
+      '<div class="alpha-ex"><div class="ex vn">'+a[3]+'</div><div class="zh">例字：'+a[4]+'</div></div>'+
+      '<div class="alpha-btns">'+
+        '<button type="button" class="alpha-btn letter-btn" aria-label="唸字母 '+letter+'，字母名稱 '+name+'">🔊 唸字母</button>'+
+        '<button type="button" class="alpha-btn word-btn" aria-label="唸例字 '+a[3]+'，'+a[4]+'">🔊 唸例字</button>'+
+      '</div>';
+    var btns=cell.querySelectorAll('.alpha-btn');
+    btns[0].addEventListener('click',function(){
+      speak(name);
+      cell.classList.remove('pop'); void cell.offsetWidth; cell.classList.add('pop');
+    });
+    btns[1].addEventListener('click',function(){
+      speak(a[3]);
+      cell.classList.remove('pop'); void cell.offsetWidth; cell.classList.add('pop');
+    });
+    alphaGrid.appendChild(cell);
+  });
+}
+renderAlpha('all');
+document.querySelectorAll('[data-filter]').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    document.querySelectorAll('[data-filter]').forEach(function(c){c.classList.remove('active')});
+    chip.classList.add('active'); renderAlpha(chip.getAttribute('data-filter'));
+  });
+});
+/* Play all 29 letter names in order, in the current accent */
+var playingLetters=false;
+var playAllBtn=document.getElementById('playAllLetters');
+function stopLetters(){
+  playingLetters=false;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(playAllBtn) playAllBtn.textContent='▶ 連續唸 29 個字母名稱';
+}
+if(playAllBtn){
+  playAllBtn.addEventListener('click',function(){
+    if(playingLetters){ stopLetters(); return; }
+    try{
+      speechSynthesis.cancel();
+      playingLetters=true;
+      playAllBtn.textContent='⏹ 停止唸字母';
+      ALPHABET.forEach(function(a,i){
+        var u=makeUtterance(LETTER_NAME[a[0]]||a[0],accent);
+        u.rate=0.72;
+        if(i===ALPHABET.length-1){
+          u.onend=function(){ if(playingLetters){ playingLetters=false; playAllBtn.textContent='▶ 連續唸 29 個字母名稱'; } };
+        }
+        speechSynthesis.speak(u);
+      });
+    }catch(e){ stopLetters(); }
+  });
+}
+
+/* ---------- Tones ---------- */
+var TONES=[
+ {name:'Ngang 平聲（無符號）',mark:'ma',word:'ma',zh:'鬼',desc:'平平的高音，像唱歌的 Do，不升不降。',color:'#00b39b',path:'M6,14 L94,14'},
+ {name:'Huyền 低降（ ` ）',mark:'mà',word:'mà',zh:'但是／而',desc:'由高慢慢往下降，像輕輕嘆氣。',color:'#3e9bff',path:'M6,8 L94,32'},
+ {name:'Sắc 高升（ ´ ）',mark:'má',word:'má',zh:'媽媽（南部）／臉頰',desc:'快速往上揚，像疑問句尾音。',color:'#ff6b5e',path:'M6,32 L94,6'},
+ {name:'Nặng 重聲（ . ）',mark:'mạ',word:'mạ',zh:'秧苗',desc:'短、重、往下壓，喉嚨要收緊。',color:'#7c5cff',path:'M6,12 L58,34'},
+ {name:'Hỏi 問聲（ ? ）',mark:'mả',word:'mả',zh:'墳墓',desc:'先降再微微上勾，像問「啊？」',color:'#e8930c',path:'M6,16 Q46,40 94,12'},
+ {name:'Ngã 跌聲（ ~ ）',mark:'mã',word:'mã',zh:'馬／代碼',desc:'先升、中斷、再升，帶一點顫。',color:'#ff5da2',path:'M6,30 Q30,8 50,20 Q70,32 94,8'}
+];
+var toneGrid=document.getElementById('toneGrid'), toneBtns=document.getElementById('toneBtns');
+TONES.forEach(function(t,i){
+  var b=document.createElement('button'); b.className='chip'+(i===0?' active':''); b.innerHTML='<span class="vn">'+t.mark+'</span>';
+  b.addEventListener('click',function(){
+    toneBtns.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')}); b.classList.add('active');
+    var w=document.getElementById('toneWord');
+    w.textContent=t.mark; w.style.color=t.color;
+    w.classList.remove('bounce'); void w.offsetWidth; w.classList.add('bounce');
+    document.getElementById('toneExplain').innerHTML='<b>'+t.name+'</b> — <span class="vn">'+t.mark+'</span>＝'+t.zh+'。'+t.desc;
+    speak(t.word);
+  });
+  toneBtns.appendChild(b);
+  var card=document.createElement('div'); card.className='tone-card';
+  card.innerHTML='<div class="mark vn" style="color:'+t.color+'">'+t.mark+'</div>'+
+    '<svg class="pitch" viewBox="0 0 100 40" aria-hidden="true"><path class="base" d="M4,20 L96,20"/><path d="'+t.path+'" stroke="'+t.color+'"/></svg>'+
+    '<h4>'+t.name+'</h4><p><span class="vn">'+t.mark+'</span> ＝ '+t.zh+'<br>'+t.desc+'</p>';
+  var sb=spkBtn(t.word); sb.style.marginTop='10px'; card.appendChild(sb); toneGrid.appendChild(card);
+});
+
+/* ---------- Vocab ---------- */
+var VOCAB={
+ '打招呼':[['Xin chào','你好'],['Chào buổi sáng','早安'],['Cảm ơn','謝謝'],['Xin lỗi','對不起'],['Tạm biệt','再見'],['Hẹn gặp lại','下次見'],['Bạn khỏe không?','你好嗎？'],['Tôi khỏe, cảm ơn','我很好，謝謝']],
+ '家庭':[['bố / ba','爸爸'],['mẹ / má','媽媽'],['anh','哥哥'],['chị','姊姊'],['em','弟弟／妹妹'],['ông','爺爺／先生'],['bà','奶奶／女士'],['gia đình','家庭']],
+ '飲食':[['cơm','飯'],['phở','河粉'],['bánh mì','越南麵包／法國麵包'],['nước','水'],['cà phê','咖啡'],['trà','茶'],['ngon','好吃'],['đói','餓']],
+ '購物':[['bao nhiêu tiền?','多少錢？'],['đắt','貴'],['rẻ','便宜'],['mua','買'],['bán','賣'],['tiền','錢'],['giảm giá','打折／降價'],['mặc cả','殺價']],
+ '交通':[['xe máy','摩托車'],['xe buýt','公車'],['sân bay','機場'],['đi thẳng','直走'],['rẽ trái','左轉'],['rẽ phải','右轉'],['dừng lại','停下來'],['khách sạn','飯店']],
+ '工作':[['công việc','工作'],['công ty','公司'],['họp','開會'],['đồng nghiệp','同事'],['sếp','主管／老闆'],['bận','忙'],['nghỉ','休息／放假'],['lương','薪水']]
+};
+var currentCat='打招呼', currentIdx=0, flipped=false, mastered=0;
+var tabsEl=document.getElementById('vocabTabs');
+Object.keys(VOCAB).forEach(function(cat){
+  var b=document.createElement('button'); b.className='chip'+(cat===currentCat?' active':''); b.textContent=cat; b.setAttribute('data-cat',cat);
+  b.addEventListener('click',function(){ currentCat=cat; currentIdx=0; flipped=false;
+    tabsEl.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')}); b.classList.add('active'); renderVocab(true); });
+  tabsEl.appendChild(b);
+});
+function renderVocab(animate){
+  var item=VOCAB[currentCat][currentIdx];
+  document.getElementById('flashWord').textContent=item[0];
+  var zh=document.getElementById('flashZh');
+  zh.textContent=item[1];
+  zh.style.display=flipped?'inline-block':'none';
+  document.getElementById('flashHint').textContent=flipped?'點卡片回到越南語':'點卡片看中文 • '+currentCat+' 第 '+(currentIdx+1)+' / '+VOCAB[currentCat].length+' 張';
+  if(animate){
+    var fc=document.getElementById('flashcard');
+    fc.classList.remove('flip'); void fc.offsetWidth; fc.classList.add('flip');
+  }
+  var list=document.getElementById('vocabList'); list.innerHTML='';
+  VOCAB[currentCat].forEach(function(v){
+    var d=document.createElement('div'); d.className='vocab-item';
+    d.innerHTML='<div style="flex:1"><div class="vw vn">'+v[0]+'</div><div class="vz">'+v[1]+'</div></div>';
+    d.appendChild(spkBtn(v[0])); list.appendChild(d);
+  });
+}
+document.getElementById('flashcard').addEventListener('click',function(e){ if(e.target.closest('button'))return; flipped=!flipped; renderVocab(true); });
+document.getElementById('flashSpeak').addEventListener('click',function(){ speak(VOCAB[currentCat][currentIdx][0]); });
+document.getElementById('flashNext').addEventListener('click',function(){ currentIdx=(currentIdx+1)%VOCAB[currentCat].length; flipped=false; renderVocab(true); });
+document.getElementById('flashKnow').addEventListener('click',function(){
+  mastered++;
+  document.getElementById('masteredCount').textContent='本次已掌握 '+mastered+' 張'+(mastered>0&&mastered%10===0?' 🎉 太強了！':'');
+  if(mastered%10===0) confetti();
+  currentIdx=(currentIdx+1)%VOCAB[currentCat].length; flipped=false; renderVocab(true);
+});
+document.getElementById('flashShuffle').addEventListener('click',function(){
+  var cats=Object.keys(VOCAB);
+  currentCat=cats[Math.floor(Math.random()*cats.length)];
+  currentIdx=Math.floor(Math.random()*VOCAB[currentCat].length);
+  flipped=false;
+  tabsEl.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-cat')===currentCat)});
+  renderVocab(true);
+});
+renderVocab(false);
+var NUMBERS=[['0','không'],['1','một'],['2','hai'],['3','ba'],['4','bốn'],['5','năm'],['6','sáu'],['7','bảy'],['8','tám'],['9','chín'],['10','mười']];
+var numEl=document.getElementById('numbers');
+NUMBERS.forEach(function(n){
+  var b=document.createElement('button'); b.className='chip'; b.innerHTML=n[0]+' · <span class="vn">'+n[1]+'</span>';
+  b.addEventListener('click',function(){speak(n[1])}); numEl.appendChild(b);
+});
+
+/* ---------- Dialogues ---------- */
+var DIALOGUES=[
+ {title:'1. 初次見面打招呼',scene:'在教室或辦公室第一次見面',lines:[
+   ['A','Xin chào! Tôi tên là Minh.','你好！我叫 Minh。'],['B','Chào bạn! Tôi tên là Hoa. Rất vui được gặp bạn.','你好！我叫 Hoa，很高興認識你。'],
+   ['A','Bạn đến từ đâu?','你來自哪裡？'],['B','Tôi đến từ Đài Loan. Còn bạn?','我來自台灣。你呢？'],
+   ['A','Tôi là người Việt Nam.','我是越南人。'],['B','Rất vui được làm quen với bạn!','很高興認識你！']]},
+ {title:'2. 自我介紹',scene:'跟新朋友介紹自己',lines:[
+   ['A','Bạn làm nghề gì?','你做什麼工作？'],['B','Tôi là giáo viên. Tôi dạy tiếng Việt.','我是老師，我教越南語。'],
+   ['A','Bạn học tiếng Việt lâu chưa?','你學越南語多久了？'],['B','Tôi học được ba tháng rồi.','我學三個月了。'],
+   ['A','Bạn nói tiếng Việt tốt lắm!','你越南語說得很好！'],['B','Cảm ơn bạn! Tôi sẽ cố gắng hơn.','謝謝你！我會更努力。']]},
+ {title:'3. 在市場買東西',scene:'逛市場、問價錢、殺價',lines:[
+   ['A','Chị ơi, cái này bao nhiêu tiền?','姊姊，這個多少錢？'],['B','Năm mươi nghìn đồng.','五萬越南盾。'],
+   ['A','Đắt quá! Bớt một chút được không?','太貴了！可以便宜一點嗎？'],['B','Thôi được, bốn mươi nghìn nhé.','好吧，四萬就好。'],
+   ['A','Dạ, em lấy cái này. Cảm ơn chị!','好，我買這個。謝謝姊姊！'],['B','Cảm ơn em! Hẹn gặp lại.','謝謝你！下次見。']]},
+ {title:'4. 問路',scene:'在街上問路',lines:[
+   ['A','Xin lỗi, cho tôi hỏi: chợ Bến Thành ở đâu?','不好意思，請問濱城市場在哪裡？'],['B','Đi thẳng, rồi rẽ trái là đến.','直走，然後左轉就到了。'],
+   ['A','Từ đây đến đó xa không?','從這裡到那邊遠嗎？'],['B','Không xa, đi bộ khoảng năm phút.','不遠，走路大概五分鐘。'],
+   ['A','Cảm ơn bạn nhiều!','非常謝謝你！'],['B','Không có gì. Chúc bạn đi vui vẻ!','不客氣。祝你玩得開心！']]},
+ {title:'5. 在餐廳點餐',scene:'進餐廳坐下、點菜、結帳',lines:[
+   ['A','Cho tôi xem thực đơn.','請給我看菜單。'],['B','Dạ, mời anh/chị. Anh/chị muốn ăn gì?','好的，請。您想吃什麼？'],
+   ['A','Cho tôi một phở bò và một cà phê sữa đá.','給我一碗牛肉河粉和一杯冰煉乳咖啡。'],['B','Dạ, anh/chị đợi một chút nhé.','好的，請稍等一下。'],
+   ['A','Ngon lắm! Cho tôi tính tiền.','很好吃！請幫我結帳。'],['B','Dạ, tổng cộng một trăm hai mươi nghìn đồng.','好的，總共十二萬越南盾。']]}
+];
+var dlgEl=document.getElementById('dialogueList');
+DIALOGUES.forEach(function(d,idx){
+  var det=document.createElement('details'); det.className='dialogue'; if(idx===0) det.open=true;
+  var sum=document.createElement('summary'); sum.innerHTML='<span>'+d.title+'</span><span class="scene">'+d.scene+'</span><span class="chev">⌄</span>';
+  det.appendChild(sum);
+  var body=document.createElement('div'); body.className='body';
+  var playAll=document.createElement('button'); playAll.className='btn btn-outline'; playAll.textContent='▶ 播放整段對話'; playAll.style.marginTop='12px';
+  playAll.addEventListener('click',function(){ d.lines.forEach(function(l,i){ setTimeout(function(){speak(l[1])}, i*2200); }); });
+  body.appendChild(playAll);
+  d.lines.forEach(function(l){
+    var row=document.createElement('div'); row.className='line'+(l[0]==='B'?' b':'');
+    row.innerHTML='<span class="who">'+l[0]+'</span><div class="bubble"><div class="vt vn">'+l[1]+'</div><div class="zt">'+l[2]+'</div></div>';
+    row.appendChild(spkBtn(l[1])); body.appendChild(row);
+  });
+  det.appendChild(body); dlgEl.appendChild(det);
+});
+
+/* ---------- Business ---------- */
+var BIZ_MEET=[
+ ['Xin chào quý công ty, rất vui được đón tiếp quý vị.','您好，歡迎貴公司蒞臨。','接待'],
+ ['Chúng ta bắt đầu cuộc họp nhé.','我們開始開會吧。','會議'],
+ ['Mời anh/chị giới thiệu về công ty của mình.','請您介紹一下貴公司。','會議'],
+ ['Hôm nay chúng ta sẽ thảo luận về kế hoạch hợp tác.','今天我們要討論合作計畫。','會議'],
+ ['Xin vui lòng chờ một chút.','請稍等一下。','接待']];
+var BIZ_DEAL=[
+ ['Giá này còn có thể thương lượng không?','這個價格還可以再談嗎？','談判'],
+ ['Chúng tôi mong muốn hợp tác lâu dài.','我們希望能長期合作。','談判'],
+ ['Nếu ký hợp đồng hôm nay, chúng tôi sẽ giảm giá 5%.','如果今天簽約，我們會給 5% 折扣。','談判'],
+ ['Chúng ta thống nhất như vậy nhé.','那我們就這樣說定了。','共識'],
+ ['Cảm ơn sự hợp tác của quý công ty. Hẹn gặp lại!','感謝貴公司的合作，下次見！','結尾']];
+function renderBiz(elId,arr){
+  var el=document.getElementById(elId);
+  arr.forEach(function(p){
+    var d=document.createElement('div'); d.className='phrase';
+    d.innerHTML='<div style="flex:1"><div class="pv vn">'+p[0]+'</div><div class="pz">'+p[1]+'</div></div><span class="use">'+p[2]+'</span>';
+    d.appendChild(spkBtn(p[0])); el.appendChild(d);
+  });
+}
+renderBiz('bizMeet',BIZ_MEET); renderBiz('bizDeal',BIZ_DEAL);
+var BIZWORDS=[['hợp đồng','合約'],['đầu tư','投資'],['xuất khẩu','出口'],['nhập khẩu','進口'],['doanh thu','營業額'],['lợi nhuận','利潤'],['khách hàng','客戶'],['đối tác','合作夥伴']];
+var bw=document.getElementById('bizWords');
+BIZWORDS.forEach(function(w){
+  var d=document.createElement('div'); d.className='vocab-item';
+  d.innerHTML='<div style="flex:1"><div class="vw vn">'+w[0]+'</div><div class="vz">'+w[1]+'</div></div>';
+  d.appendChild(spkBtn(w[0])); bw.appendChild(d);
+});
+document.getElementById('speakEmail').addEventListener('click',function(){
+  speak('Kính gửi anh chị. Tôi viết thư này để giới thiệu về công ty của chúng tôi và mong muốn hợp tác với quý công ty trong thời gian tới. Trân trọng cảm ơn.');
+});
+
+/* ---------- Quiz ---------- */
+var QUIZ=[
+ {q:'「Xin chào」是什麼意思？',opts:['謝謝','你好','再見','對不起'],ans:1,exp:'Xin chào 是最通用的「你好」，任何場合都能用。'},
+ {q:'哪一個是「謝謝」？',opts:['Xin lỗi','Tạm biệt','Cảm ơn','Không sao'],ans:2,exp:'Cảm ơn＝謝謝；Xin lỗi 是對不起，Tạm biệt 是再見。'},
+ {q:'同樣唸 ma，哪一個聲調是「媽媽（má）」？',opts:['平聲 ngang','低降 huyền','高升 sắc','重聲 nặng'],ans:2,exp:'má 用高升聲 sắc，音快速上揚。'},
+ {q:'字母 đ 的發音最接近中文哪個音？',opts:['ㄗ','ㄉ','ㄌ','ㄇ'],ans:1,exp:'đ 近似「ㄉ」；d 在北部則近似「ㄗ」。'},
+ {q:'「Bao nhiêu tiền?」是在問什麼？',opts:['幾點了？','多少錢？','在哪裡？','好吃嗎？'],ans:1,exp:'購物時問價錢就用 Bao nhiêu tiền?'},
+ {q:'數字「năm」是幾？',opts:['3','4','5','10'],ans:2,exp:'một 1、hai 2、ba 3、bốn 4、năm 5。'},
+ {q:'在餐廳想結帳，應該說？',opts:['Cho tôi tính tiền.','Đi thẳng.','Bạn khỏe không?','Hẹn gặp lại.'],ans:0,exp:'Tính tiền 就是「算錢／結帳」。'},
+ {q:'商業書信開頭的敬語「Kính gửi」意思是？',opts:['順祝商祺','敬啟者／敬致','附件請查收','期待回覆'],ans:1,exp:'Kính gửi 是正式書信的開頭敬語，後面接對方稱謂。'}
+];
+var quizEl=document.getElementById('quizList');
+function showAnswerState(item,qi,opts,fb){
+  var oi=answers[qi];
+  if(oi===undefined) return;
+  opts.querySelectorAll('.opt').forEach(function(x,xi){ if(xi===item.ans) x.classList.add('correct'); else if(xi===oi) x.classList.add('wrong'); x.disabled=true; });
+  fb.style.display='block'; fb.textContent=(oi===item.ans?'🎉 答對了！':'💪 答錯了，正確答案是「'+item.opts[item.ans]+'」。')+' '+item.exp;
+  fb.style.color=(oi===item.ans?'var(--green-dark)':'var(--red)');
+}
+function renderQuiz(preserve){
+  quizEl.innerHTML=''; if(!preserve) answers={};
+  QUIZ.forEach(function(item,qi){
+    var box=document.createElement('div'); box.className='quiz-q';
+    box.innerHTML='<h4><span class="qnum">'+(qi+1)+'</span>'+item.q+'</h4>';
+    var opts=document.createElement('div'); opts.className='opts';
+    var fb=document.createElement('div'); fb.className='feedback';
+    item.opts.forEach(function(op,oi){
+      var b=document.createElement('button'); b.className='opt';
+      b.innerHTML='<span class="opt-letter">'+'ABCD'[oi]+'</span><span>'+op+'</span>';
+      b.addEventListener('click',function(){
+        if(answers[qi]!==undefined) return; answers[qi]=oi;
+        showAnswerState(item,qi,opts,fb); updateScore();
+        if(oi===item.ans && Object.keys(answers).length===QUIZ.length) confetti();
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    box.appendChild(fb);
+    if(preserve) showAnswerState(item,qi,opts,fb);
+    quizEl.appendChild(box);
+  });
+  updateScore();
+}
+function updateScore(){
+  saveProgress();
+  var doneN=Object.keys(answers).length;
+  var correct=QUIZ.filter(function(it,i){return answers[i]===it.ans}).length;
+  if(doneN===QUIZ.length){
+    document.getElementById('scoreNum').textContent=correct+' / '+QUIZ.length;
+    document.getElementById('scoreText').textContent= correct===QUIZ.length?'🏆 太厲害了，全部答對！你已經掌握這一階段的重點。成績已保存在這台裝置上。': correct>=6?'🌟 很棒！再回去複習答錯的那幾題就更穩了。成績已保存在這台裝置上。': correct>=4?'👍 不錯的開始，建議回到聲調和單字那兩課再聽一次。成績已保存在這台裝置上。':'🌱 沒關係，學習本來就是慢慢來。先回第二課把六個聲調聽熟，再回來挑戰一次。成績已保存在這台裝置上。';
+  } else if(doneN>0){
+    document.getElementById('scoreNum').textContent='– / '+QUIZ.length;
+    document.getElementById('scoreText').textContent='已作答 '+doneN+' / '+QUIZ.length+' 題（已自動保存），完成全部題目後顯示成績。';
+  } else {
+    document.getElementById('scoreNum').textContent='– / '+QUIZ.length;
+    document.getElementById('scoreText').textContent='完成全部題目後，這裡會顯示你的成績。';
+  }
+}
+document.getElementById('resetQuiz').addEventListener('click',function(){ renderQuiz(false); });
+var clearBtn=document.getElementById('clearProgress');
+if(clearBtn){
+  var clearArmed=false, clearTimer=null;
+  clearBtn.addEventListener('click',function(){
+    if(!clearArmed){
+      clearArmed=true; clearBtn.textContent='確定要清除嗎？再點一次就會清除全部進度和成績';
+      clearTimer=setTimeout(function(){ clearArmed=false; clearBtn.textContent='清除已保存的進度'; },4000);
+      return;
+    }
+    clearTimeout(clearTimer); clearArmed=false; clearBtn.textContent='清除已保存的進度';
+    done={}; answers={}; clearSavedProgress(); saveProgress(); syncCompleteButtons(); refreshProgress(); renderQuiz(false);
+  });
+}
+/* ---------- Accent mode UI ---------- */
+function renderAccentNotes(){
+  var confuse=document.getElementById('confuseList');
+  var items=accent==='north'?[
+    '<span class="vn"><b>đ</b></span> 唸近似「ㄉ」；<span class="vn"><b>d / gi / r</b></span> 北部都近似「ㄗ」，三者開頭同音。',
+    '<span class="vn"><b>s</b></span> 和 <span class="vn"><b>x</b></span> 北部同音；<span class="vn"><b>tr</b></span> 和 <span class="vn"><b>ch</b></span> 北部也同音。',
+    '<span class="vn"><b>ă / â</b></span> 是短母音，嘴巴不要張太久；<span class="vn"><b>a</b></span> 則是長音。',
+    '<span class="vn"><b>ô / ơ / o</b></span> 三個 o 音不同，多聽幾次卡片發音分辨。',
+    '<span class="vn"><b>ư</b></span> 沒有對應中文音，嘴角往兩邊拉、像微笑時發「ㄜ」。'
+  ]:[
+    '<span class="vn"><b>đ</b></span> 唸近似「ㄉ」；<span class="vn"><b>d / gi</b></span> 南部近似「ㄧ」（y），<span class="vn"><b>r</b></span> 捲舌，三者不同。',
+    '<span class="vn"><b>s</b></span> 翹舌、<span class="vn"><b>x</b></span> 不翹舌；<span class="vn"><b>tr</b></span> 翹舌、<span class="vn"><b>ch</b></span> 不翹舌。',
+    '尾音 <span class="vn"><b>-ch</b></span> 近似 -t、<span class="vn"><b>-nh</b></span> 近似 -n：<span class="vn">sách</span> 近 sát、<span class="vn">anh</span> 近 ăn。',
+    '<span class="vn"><b>ă / â</b></span> 是短母音，嘴巴不要張太久；<span class="vn"><b>a</b></span> 則是長音。',
+    '<span class="vn"><b>ư</b></span> 沒有對應中文音，嘴角往兩邊拉、像微笑時發「ㄜ」。'
+  ];
+  if(confuse) confuse.innerHTML=items.map(function(x){return '<li>'+x+'</li>'}).join('');
+  var toneNote=document.getElementById('toneAccentNote');
+  if(toneNote){
+    toneNote.innerHTML=accent==='north'
+      ?'🗣️ <b>北越模式：</b>六個聲調分明，hỏi（<span class="vn">mả</span>）和 ngã（<span class="vn">mã</span>）是兩個不同聲調，要分開練。點上面的 <span class="vn">mả / mã</span> 比較看看。'
+      :'🗣️ <b>南越模式：</b>hỏi 和 ngã 常合併成一個聲調，所以南越唸 <span class="vn">mã</span> 會接近 <span class="vn">mả</span>，靠上下文分辨意思；其他聲調大致相同，nặng 聲較短促。';
+  }
+}
+function applyAccent(acc,speakSample){
+  accent=(acc==='south')?'south':'north';
+  document.body.setAttribute('data-accent',accent);
+  document.querySelectorAll('[data-accent-set]').forEach(function(b){
+    var on=b.getAttribute('data-accent-set')===accent;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  var title=document.getElementById('accentTitle');
+  if(title) title.textContent=accent==='north'?'北越（河內）':'南越（胡志明市）';
+  var ca=document.getElementById('confuseAccent');
+  if(ca) ca.textContent=accent==='north'?'北越':'南越';
+  renderAccentNotes();
+  renderAlpha(currentAlphaFilter);
+  saveProgress();
+  if(speakSample){
+    if(playingLetters) stopLetters();
+    speak('Dạ, gia đình tôi học ở trường.',accent);
+  }
+}
+document.querySelectorAll('[data-accent-set]').forEach(function(b){
+  b.addEventListener('click',function(){ applyAccent(b.getAttribute('data-accent-set'),true); });
+});
+document.querySelectorAll('[data-speak-accent]').forEach(function(b){
+  b.innerHTML=speakerSVG;
+  b.addEventListener('click',function(){ speak(b.getAttribute('data-text'),b.getAttribute('data-speak-accent')); });
+});
+renderQuiz(true);
+syncCompleteButtons();
+refreshProgress();
+applyAccent(accent,false);
+</script>
+</body>
+</html>
