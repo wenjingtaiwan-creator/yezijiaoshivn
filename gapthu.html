@@ -16,7 +16,7 @@
 
     body {
       font-family: 'Noto Sans TC', 'Nunito', sans-serif;
-      background: radial-gradient(circle at top, #3b0d11 0%, #1d070a 58%, #0e0304 100%);
+      background: linear-gradient(180deg, #1e1b4b 0%, #31102f 45%, #451a03 100%);
       color: #fef6e4;
       margin: 0;
       padding: 0;
@@ -25,6 +25,105 @@
       flex-direction: column;
       align-items: center;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 娃娃機店實境背景層（遠景機台排、天花板聚光燈與店內裝潢） */
+    .arcade-shop-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(253, 224, 71, 0.25) 0%, transparent 38%),
+        radial-gradient(circle at 80% 12%, rgba(244, 114, 182, 0.25) 0%, transparent 38%),
+        radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, #17153b 0%, #2e1038 52%, #29150b 82%, #1c0d06 100%);
+    }
+
+    /* 天花板燈條 */
+    .arcade-shop-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #fde047 0px,
+        #fde047 40px,
+        #f43f5e 40px,
+        #f43f5e 80px,
+        #38bdf8 80px,
+        #38bdf8 120px
+      );
+      box-shadow: 0 4px 24px rgba(253, 224, 71, 0.65);
+      opacity: 0.85;
+    }
+
+    /* 遠景一排夾娃娃機台剪影 + 地板透視線 */
+    .arcade-shop-bg::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      right: -5%;
+      height: 22vh;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(251, 191, 36, 0.08) 0px,
+          rgba(251, 191, 36, 0.08) 2px,
+          transparent 2px,
+          transparent 64px
+        ),
+        linear-gradient(180deg, #451a03 0%, #290f02 100%);
+      border-top: 3px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .shop-machines-row {
+      position: fixed;
+      bottom: 18vh;
+      left: 0;
+      right: 0;
+      height: 240px;
+      z-index: -1;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      padding: 0 2vw;
+      opacity: 0.42;
+      filter: blur(0.6px);
+    }
+
+    .bg-claw-cabinet {
+      width: 115px;
+      height: 215px;
+      border-radius: 14px 14px 4px 4px;
+      border: 3px solid rgba(253, 224, 71, 0.65);
+      background: linear-gradient(180deg, #be185d 0%, #be185d 22%, rgba(56, 189, 248, 0.25) 22%, rgba(56, 189, 248, 0.25) 62%, #9d174d 62%, #831843 100%);
+      box-shadow: 0 0 25px rgba(244, 114, 182, 0.35);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .bg-claw-cabinet:nth-child(even) {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: linear-gradient(180deg, #0284c7 0%, #0284c7 22%, rgba(253, 224, 71, 0.22) 22%, rgba(253, 224, 71, 0.22) 62%, #0369a1 62%, #075985 100%);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+    }
+    .bg-claw-cabinet::before {
+      content: 'CLAW';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fef08a;
     }
 
     .neon-title {
@@ -91,12 +190,31 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); border-radius: 999px; }
     ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 999px; }
+
+    /* 全螢幕沉浸模式微調 */
+    body.is-fullscreen {
+      justify-content: center;
+    }
+    body.is-fullscreen .game-shell {
+      max-width: 600px;
+    }
   </style>
 </head>
 <body class="px-2 py-2 sm:py-3 justify-between">
 
+  <!-- 娃娃機店實境背景 -->
+  <div class="arcade-shop-bg" aria-hidden="true"></div>
+  <div class="shop-machines-row" aria-hidden="true">
+    <div class="bg-claw-cabinet"></div>
+    <div class="bg-claw-cabinet"></div>
+    <div class="bg-claw-cabinet hidden sm:block"></div>
+    <div class="bg-claw-cabinet hidden md:block"></div>
+    <div class="bg-claw-cabinet"></div>
+    <div class="bg-claw-cabinet"></div>
+  </div>
+
   <!-- 主遊戲容器 -->
-  <div class="w-full max-w-lg mx-auto flex flex-col gap-2">
+  <div class="game-shell w-full max-w-lg mx-auto flex flex-col gap-2 transition-all duration-200">
 
     <!-- 1. 頂部招牌與狀態列 -->
     <header class="machine-frame rounded-2xl p-2.5 relative overflow-hidden">
@@ -131,14 +249,18 @@
           </div>
         </div>
 
-        <!-- 右側工具按鈕群：靜音 + 展示櫃 -->
+        <!-- 右側工具按鈕群：全螢幕 + 靜音 + 展示櫃 -->
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnFullscreen" title="放大全螢幕" class="bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/70 text-amber-200 px-2 h-8 rounded-xl flex items-center justify-center gap-1 text-xs font-bold transition active:scale-95">
+            <span id="fullscreenIcon">⛶</span>
+            <span id="fullscreenText" class="hidden sm:inline">全螢幕</span>
+          </button>
           <button id="btnMute" title="音效開關" class="bg-black/35 hover:bg-black/55 border border-amber-400/50 text-amber-200 w-8 h-8 rounded-xl flex items-center justify-center text-sm transition active:scale-95">
             🔊
           </button>
           <button id="btnOpenCollection" class="bg-amber-500/25 hover:bg-amber-500/40 border border-amber-300/80 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition active:scale-95">
             <span>🏆 展示櫃</span>
-            <span id="collectionCount" class="bg-amber-400 text-red-950 font-black px-1.5 py-0.2 rounded-full text-[11px]">0/140</span>
+            <span id="collectionCount" class="bg-amber-400 text-red-950 font-black px-1.5 py-0.2 rounded-full text-[11px]">0/212</span>
           </button>
         </div>
       </div>
@@ -255,7 +377,7 @@
       </div>
 
       <div class="p-2.5 bg-black/45 border-t border-amber-500/30 text-center text-[11px] text-amber-200/80">
-        共 14 大主題・140 款專屬 Q 版可愛布偶等你來收集！
+        共 20 大主題・212 款專屬 Q 版可愛布偶等你來收集！
       </div>
     </div>
   </div>
@@ -294,6 +416,10 @@
             <p id="cardExample" class="text-stone-900 font-bold mt-0.5">Đây là cây bút của tôi.</p>
             <p id="cardExampleZh" class="text-stone-600 text-xs mt-0.5">這是我的筆。</p>
           </div>
+          <div id="cardNoteBox" class="hidden pt-1.5 border-t border-amber-300/80 text-xs text-red-900">
+            <span class="font-bold">💡 葉子老師小筆記：</span>
+            <span id="cardNote"></span>
+          </div>
         </div>
 
         <button id="btnNextRound" class="mt-4 w-full bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-amber-200 font-black py-3 rounded-2xl text-base shadow-lg border-2 border-amber-300 transition active:scale-98">
@@ -303,7 +429,7 @@
     </div>
   </div>
 
-  <!-- ================= 彈窗 3：我的娃娃展示櫃（全 140 款圖鑑） ================= -->
+  <!-- ================= 彈窗 3：我的娃娃展示櫃（全 212 款圖鑑） ================= -->
   <div id="modalCollection" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 z-50">
     <div class="bg-[#291013] text-amber-50 w-full max-w-lg rounded-3xl border-4 border-amber-400 shadow-2xl overflow-hidden flex flex-col max-h-[88dvh] animate-pop">
       <div class="bg-gradient-to-r from-red-800 to-amber-700 p-3.5 flex items-center justify-between border-b border-amber-400/40">
@@ -338,11 +464,129 @@
   <script>
     /**
      * =========================================================================
-     * 1. 14 大主題完整題庫（共 140 個精選越南語單字：文具、家庭成員、顏色、12生肖、
-     *    動物、昆蟲、海洋生物、交通工具、工具、設備、3C產品、家具、國家、越南美食文化）
+     * 1. 20 大主題完整題庫（共 212 個精選越南語單字：包含數字 1-20、場所、形狀、
+     *    越南美食、天氣、服飾，以及原有的 14 大生活文化主題）
      * =========================================================================
      */
     const THEMES = [
+      {
+        id: 'numbers_1_20',
+        name: '數字 1-20',
+        icon: '🔢',
+        bgTint: '#fef3c7',
+        items: [
+          { id: 'num_1', vi: 'Một', zh: '1（一）', icon: '1', isNumberBadge: true, plushColor: '#fde047', exVi: 'Tôi có một quyển sách.', exZh: '我有一本書。', note: '數字 1 讀作 một（重聲），在 21、31 等個位數時會變音為 mốt。' },
+          { id: 'num_2', vi: 'Hai', zh: '2（二）', icon: '2', isNumberBadge: true, plushColor: '#93c5fd', exVi: 'Gia đình tôi có hai con mèo.', exZh: '我家有兩隻貓。' },
+          { id: 'num_3', vi: 'Ba', zh: '3（三）', icon: '3', isNumberBadge: true, plushColor: '#86efac', exVi: 'Bây giờ là ba giờ chiều.', exZh: '現在是下午三點。' },
+          { id: 'num_4', vi: 'Bốn', zh: '4（四）', icon: '4', isNumberBadge: true, plushColor: '#fca5a5', exVi: 'Cái bàn có bốn cái chân.', exZh: '桌子有四隻腳。', note: '在 14 (mười bốn) 之後，24、34 等常說 tư（如 hai mươi tư）。' },
+          { id: 'num_5', vi: 'Năm', zh: '5（五）', icon: '5', isNumberBadge: true, plushColor: '#fdba74', exVi: 'Một bàn tay có năm ngón.', exZh: '一隻手有五根手指。', note: '單獨說 5 是 năm；接在十位數後面（如 15、25）則要變音為 lăm！' },
+          { id: 'num_6', vi: 'Sáu', zh: '6（六）', icon: '6', isNumberBadge: true, plushColor: '#f9a8d4', exVi: 'Hôm nay là thứ Sáu.', exZh: '今天是星期五（越南星期六稱 thứ Bảy）。' },
+          { id: 'num_7', vi: 'Bảy', zh: '7（七）', icon: '7', isNumberBadge: true, plushColor: '#d8b4fe', exVi: 'Một tuần có bảy ngày.', exZh: '一星期有七天。' },
+          { id: 'num_8', vi: 'Tám', zh: '8（八）', icon: '8', isNumberBadge: true, plushColor: '#67e8f9', exVi: 'Lớp học bắt đầu lúc tám giờ.', exZh: '課程八點開始。' },
+          { id: 'num_9', vi: 'Chín', zh: '9（九）', icon: '9', isNumberBadge: true, plushColor: '#fcd34d', exVi: 'Em gái tôi chín tuổi.', exZh: '我妹妹九歲。' },
+          { id: 'num_10', vi: 'Mười', zh: '10（十）', icon: '10', isNumberBadge: true, plushColor: '#fda4af', exVi: 'Tôi đếm từ một đến mười.', exZh: '我從一數到十。', note: '10 讀作 mười（玄聲），11~19 都是「Mười + 個位數」。' },
+          { id: 'num_11', vi: 'Mười một', zh: '11（十一）', icon: '11', isNumberBadge: true, plushColor: '#fef08a', exVi: 'Tháng mười một trời rất mát.', exZh: '十一月天氣很涼爽。' },
+          { id: 'num_12', vi: 'Mười hai', zh: '12（十二）', icon: '12', isNumberBadge: true, plushColor: '#bae6fd', exVi: 'Một năm có mười hai tháng.', exZh: '一年有十二個月。' },
+          { id: 'num_13', vi: 'Mười ba', zh: '13（十三）', icon: '13', isNumberBadge: true, plushColor: '#a7f3d0', exVi: 'Số áo của anh ấy là mười ba.', exZh: '他的球衣號碼是十三號。' },
+          { id: 'num_14', vi: 'Mười bốn', zh: '14（十四）', icon: '14', isNumberBadge: true, plushColor: '#fecdd3', exVi: 'Tôi có mười bốn viên kẹo.', exZh: '我有十四顆糖果。' },
+          { id: 'num_15', vi: 'Mười lăm', zh: '15（十五）', icon: '15', isNumberBadge: true, plushColor: '#fed7aa', exVi: 'Rằm tháng Giêng là ngày mười lăm.', exZh: '正月十五是元宵節。', note: '注意！15 的「五」必須讀作 lăm（Mười lăm），不能讀 Mười năm。' },
+          { id: 'num_16', vi: 'Mười sáu', zh: '16（十六）', icon: '16', isNumberBadge: true, plushColor: '#f5d0fe', exVi: 'Bạn ấy năm nay mười sáu tuổi.', exZh: '他今年十六歲。' },
+          { id: 'num_17', vi: 'Mười bảy', zh: '17（十七）', icon: '17', isNumberBadge: true, plushColor: '#e9d5ff', exVi: 'Xe buýt số mười bảy sắp đến.', exZh: '十七號公車快來了。' },
+          { id: 'num_18', vi: 'Mười tám', zh: '18（十八）', icon: '18', isNumberBadge: true, plushColor: '#a5f3fc', exVi: 'Mười tám tuổi là tuổi trưởng thành.', exZh: '十八歲是成年的年紀。' },
+          { id: 'num_19', vi: 'Mười chín', zh: '19（十九）', icon: '19', isNumberBadge: true, plushColor: '#fde68a', exVi: 'Trong lớp có mười chín học sinh.', exZh: '班上有十九位學生。' },
+          { id: 'num_20', vi: 'Hai mươi', zh: '20（二十）', icon: '20', isNumberBadge: true, plushColor: '#fda4af', exVi: 'Cái bánh này giá hai mươi nghìn đồng.', exZh: '這個麵包價格兩萬越盾。', note: '20 是 Hai mươi（平聲 mươi，與 10 的玄聲 mười 聲調不同喔！）。' }
+        ]
+      },
+      {
+        id: 'places',
+        name: '場所',
+        icon: '🏫',
+        bgTint: '#dbeafe',
+        items: [
+          { id: 'pl_school', vi: 'Trường học', zh: '學校', icon: '🏫', plushColor: '#fde047', exVi: 'Học sinh đến trường học mỗi sáng.', exZh: '學生每天早上到學校。' },
+          { id: 'pl_hospital', vi: 'Bệnh viện', zh: '醫院', icon: '🏥', plushColor: '#fca5a5', exVi: 'Bác sĩ làm việc ở bệnh viện.', exZh: '醫生在醫院工作。' },
+          { id: 'pl_supermarket', vi: 'Siêu thị', zh: '超市 / 超級市場', icon: '🏪', plushColor: '#86efac', exVi: 'Mẹ đi siêu thị mua trái cây.', exZh: '媽媽去超市買水果。' },
+          { id: 'pl_airport', vi: 'Sân bay', zh: '機場', icon: '🛫', plushColor: '#93c5fd', exVi: 'Chúng tôi ra sân bay đón bạn.', exZh: '我們去機場接朋友。' },
+          { id: 'pl_park', vi: 'Công viên', zh: '公園', icon: '🏞️', plushColor: '#6ee7b7', exVi: 'Buổi chiều tôi chạy bộ ở công viên.', exZh: '傍晚我在公園慢跑。' },
+          { id: 'pl_library', vi: 'Thư viện', zh: '圖書館', icon: '📚', plushColor: '#d8b4fe', exVi: 'Trong thư viện rất yên tĩnh.', exZh: '圖書館裡面非常安靜。' },
+          { id: 'pl_cafe', vi: 'Quán cà phê', zh: '咖啡店', icon: '🧋', plushColor: '#fdba74', exVi: 'Cuối tuần mình gặp nhau ở quán cà phê nhé.', exZh: '週末我們在咖啡店見面吧。' },
+          { id: 'pl_postoffice', vi: 'Bưu điện', zh: '郵局', icon: '🏣', plushColor: '#fcd34d', exVi: 'Bưu điện trung tâm Sài Gòn rất đẹp.', exZh: '西貢中央郵局非常漂亮。' },
+          { id: 'pl_bank', vi: 'Ngân hàng', zh: '銀行', icon: '🏦', plushColor: '#67e8f9', exVi: 'Tôi đến ngân hàng để đổi tiền.', exZh: '我到銀行換錢。' },
+          { id: 'pl_nightmarket', vi: 'Chợ đêm', zh: '夜市', icon: '🏮', plushColor: '#fda4af', exVi: 'Chợ đêm Đài Loan có nhiều món ngon.', exZh: '台灣夜市有很多美食。' }
+        ]
+      },
+      {
+        id: 'shapes',
+        name: '形狀',
+        icon: '🔷',
+        bgTint: '#f3e8ff',
+        items: [
+          { id: 'sh_circle', vi: 'Hình tròn', zh: '圓形', icon: '🔴', plushColor: '#fca5a5', exVi: 'Quả bóng có hình tròn.', exZh: '球是圓形的。' },
+          { id: 'sh_square', vi: 'Hình vuông', zh: '正方形', icon: '🟦', plushColor: '#93c5fd', exVi: 'Cái khăn tay hình vuông.', exZh: '手帕是正方形的。' },
+          { id: 'sh_triangle', vi: 'Hình tam giác', zh: '三角形', icon: '🔺', plushColor: '#fdba74', exVi: 'Miếng bánh pizza hình tam giác.', exZh: '披薩切片是三角形的。' },
+          { id: 'sh_star', vi: 'Hình ngôi sao', zh: '星形 / 星星', icon: '⭐', plushColor: '#fde047', exVi: 'Cờ Việt Nam có hình ngôi sao vàng.', exZh: '越南國旗上有黃色星星。' },
+          { id: 'sh_heart', vi: 'Hình trái tim', zh: '愛心 / 心形', icon: '💖', plushColor: '#f9a8d4', exVi: 'Em bé vẽ một hình trái tim.', exZh: '小朋友畫了一顆愛心。' },
+          { id: 'sh_rectangle', vi: 'Hình chữ nhật', zh: '長方形', icon: '🟩', plushColor: '#86efac', exVi: 'Cái bảng đen có hình chữ nhật.', exZh: '黑板是長方形的。' },
+          { id: 'sh_oval', vi: 'Hình bầu dục', zh: '橢圓形', icon: '🥚', plushColor: '#fef08a', exVi: 'Quả trứng gà có hình bầu dục.', exZh: '雞蛋是橢圓形的。' },
+          { id: 'sh_diamond', vi: 'Hình thoi', zh: '菱形', icon: '🔷', plushColor: '#67e8f9', exVi: 'Con diều này có hình thoi.', exZh: '這隻風箏是菱形的。' },
+          { id: 'sh_crescent', vi: 'Hình lưỡi liềm', zh: '新月形 / 月牙形', icon: '🌙', plushColor: '#fcd34d', exVi: 'Mặt trăng tối nay hình lưỡi liềm.', exZh: '今晚的月亮是新月形的。' },
+          { id: 'sh_pentagon', vi: 'Hình ngũ giác', zh: '五邊形', icon: '⬟', plushColor: '#d8b4fe', exVi: 'Hình ngũ giác có năm cạnh.', exZh: '五邊形有五條邊。' }
+        ]
+      },
+      {
+        id: 'vietnamese_food',
+        name: '越南美食',
+        icon: '🍜',
+        bgTint: '#ffe4e6',
+        items: [
+          { id: 'vf_pho', vi: 'Phở', zh: '越南河粉', icon: '🍜', plushColor: '#fca5a5', exVi: 'Cho tôi một tô phở bò tái.', exZh: '請給我一碗生牛肉河粉。', note: 'Phở 是越南最具代表性的國民美食，湯頭清甜、搭配九層塔與檸檬享用。' },
+          { id: 'vf_banhmi', vi: 'Bánh mì', zh: '越南法國麵包', icon: '🥖', plushColor: '#fcd34d', exVi: 'Bánh mì Việt Nam vừa giòn vừa ngon.', exZh: '越南法國麵包又酥脆又好吃。' },
+          { id: 'vf_goicuon', vi: 'Gỏi cuốn', zh: '越式生春捲', icon: '🌯', plushColor: '#86efac', exVi: 'Gỏi cuốn tôm thịt chấm tương đậu phộng.', exZh: '鮮蝦豬肉生春捲沾花生醬。' },
+          { id: 'vf_chagio', vi: 'Chả giò / Nem rán', zh: '越式炸春捲', icon: '🥟', plushColor: '#fdba74', exVi: 'Chả giò chiên vàng giòn rụm.', exZh: '炸春捲炸得金黃酥脆。', note: '南越常稱 Chả giò，北越則稱為 Nem rán。' },
+          { id: 'vf_caphesuada', vi: 'Cà phê sữa đá', zh: '越式冰煉乳咖啡', icon: '☕', plushColor: '#d6d3d1', exVi: 'Sáng nào tôi cũng uống cà phê sữa đá.', exZh: '我每天早上都喝冰煉乳咖啡。' },
+          { id: 'vf_comtam', vi: 'Cơm tấm', zh: '越式碎米飯', icon: '🍛', plushColor: '#fde047', exVi: 'Cơm tấm sườn bì chả rất nổi tiếng.', exZh: '烤排骨碎米飯非常有名。' },
+          { id: 'vf_bunbohue', vi: 'Bún bò Huế', zh: '順化牛肉米線', icon: '🍲', plushColor: '#fda4af', exVi: 'Bún bò Huế có vị cay thơm đặc trưng.', exZh: '順化牛肉米線有獨特的香辣風味。' },
+          { id: 'vf_banhxeo', vi: 'Bánh xèo', zh: '越南煎餅', icon: '🌮', plushColor: '#fef08a', exVi: 'Bánh xèo cuốn với rau sống rất ngon.', exZh: '越南煎餅包生菜一起吃非常美味。', note: '名稱來自麵糊下鍋時發出「xèo xèo」的滋滋聲！' },
+          { id: 'vf_che', vi: 'Chè', zh: '越式甜湯 / 甜品', icon: '🍧', plushColor: '#f9a8d4', exVi: 'Mùa hè ăn một ly chè thật mát.', exZh: '夏天吃一杯越式甜湯真涼快。' },
+          { id: 'vf_trasen', vi: 'Trà sen', zh: '蓮花茶', icon: '🍵', plushColor: '#a7f3d0', exVi: 'Trà sen có hương thơm thanh khiết.', exZh: '蓮花茶有著清雅的香氣。' }
+        ]
+      },
+      {
+        id: 'weather',
+        name: '天氣',
+        icon: '🌤️',
+        bgTint: '#e0f2fe',
+        items: [
+          { id: 'we_sunny', vi: 'Trời nắng', zh: '晴天 / 出太陽', icon: '☀️', plushColor: '#fde047', exVi: 'Hôm nay trời nắng đẹp.', exZh: '今天天氣晴朗美好。' },
+          { id: 'we_rainy', vi: 'Trời mưa', zh: '下雨天', icon: '🌧️', plushColor: '#93c5fd', exVi: 'Trời mưa rồi, bạn nhớ mang ô nhé.', exZh: '下雨了，你記得帶雨傘喔。' },
+          { id: 'we_cloudy', vi: 'Nhiều mây', zh: '多雲 / 陰天', icon: '⛅', plushColor: '#cbd5e1', exVi: 'Bầu trời hôm nay nhiều mây.', exZh: '今天天空雲很多。' },
+          { id: 'we_windy', vi: 'Có gió', zh: '起風 / 有風', icon: '🌬️', plushColor: '#a5f3fc', exVi: 'Ngoài biển có gió rất mát.', exZh: '海邊有風吹來非常涼爽。' },
+          { id: 'we_storm', vi: 'Bão', zh: '颱風 / 暴風雨', icon: '🌀', plushColor: '#94a3b8', exVi: 'Mùa hè thường có bão lớn.', exZh: '夏天常有大颱風。' },
+          { id: 'we_rainbow', vi: 'Cầu vồng', zh: '彩虹', icon: '🌈', plushColor: '#f9a8d4', exVi: 'Sau cơn mưa xuất hiện cầu vồng.', exZh: '雨過天晴出現了彩虹。' },
+          { id: 'we_snow', vi: 'Tuyết rơi', zh: '下雪', icon: '❄️', plushColor: '#e0f2fe', exVi: 'Mùa đông ở Nhật Bản có tuyết rơi.', exZh: '日本的冬天會下雪。' },
+          { id: 'we_thunder', vi: 'Sấm sét', zh: '打雷閃電', icon: '⛈️', plushColor: '#fcd34d', exVi: 'Trời mưa to kèm theo sấm sét.', exZh: '下大雨伴隨著打雷閃電。' },
+          { id: 'we_hot', vi: 'Trời nóng', zh: '天氣熱', icon: '🥵', plushColor: '#fdba74', exVi: 'Trời nóng quá, tôi muốn uống nước đá.', exZh: '天氣太熱了，我想喝冰水。' },
+          { id: 'we_cold', vi: 'Trời lạnh', zh: '天氣冷', icon: '🥶', plushColor: '#bae6fd', exVi: 'Trời lạnh rồi, hãy mặc thêm áo ấm.', exZh: '天氣冷了，請多穿件保暖衣服。' }
+        ]
+      },
+      {
+        id: 'clothing',
+        name: '服飾',
+        icon: '👗',
+        bgTint: '#fce7f3',
+        items: [
+          { id: 'cl_aodai', vi: 'Áo dài', zh: '奧黛（越南傳統服飾）', icon: '👘', plushColor: '#f9a8d4', exVi: 'Cô giáo mặc áo dài rất duyên dáng.', exZh: '老師穿著奧黛非常優雅。' },
+          { id: 'cl_tshirt', vi: 'Áo phông / Áo thun', zh: 'T恤 / 短袖上衣', icon: '👕', plushColor: '#93c5fd', exVi: 'Tôi thích mặc áo phông màu trắng.', exZh: '我喜歡穿白色 T 恤。', note: '北越常說 Áo phông，南越則常說 Áo thun。' },
+          { id: 'cl_shirt', vi: 'Áo sơ mi', zh: '襯衫', icon: '👔', plushColor: '#bae6fd', exVi: 'Bố mặc áo sơ mi đi làm.', exZh: '爸爸穿襯衫去上班。' },
+          { id: 'cl_pants', vi: 'Quần dài', zh: '長褲', icon: '👖', plushColor: '#60a5fa', exVi: 'Chiếc quần dài này rất vừa vặn.', exZh: '這件長褲非常合身。' },
+          { id: 'cl_skirt', vi: 'Chân váy', zh: '半身裙 / 短裙', icon: '👗', plushColor: '#fda4af', exVi: 'Chị gái mua một chiếc chân váy mới.', exZh: '姊姊買了一件新裙子。' },
+          { id: 'cl_dress', vi: 'Váy liền', zh: '連身洋裝', icon: '👚', plushColor: '#f5d0fe', exVi: 'Bộ váy liền màu hồng thật xinh.', exZh: '這件粉紅色連身洋裝真漂亮。' },
+          { id: 'cl_jacket', vi: 'Áo khoác', zh: '外套 / 夾克', icon: '🧥', plushColor: '#fdba74', exVi: 'Ra ngoài nhớ mặc áo khoác nhé.', exZh: '出門記得穿外套喔。' },
+          { id: 'cl_shoes', vi: 'Giày', zh: '鞋子', icon: '👟', plushColor: '#86efac', exVi: 'Đôi giày thể thao này đi rất êm.', exZh: '這雙運動鞋穿起來很舒服。' },
+          { id: 'cl_nonla', vi: 'Nón lá', zh: '越南斗笠', icon: '👒', plushColor: '#fde68a', exVi: 'Nón lá che nắng che mưa rất tốt.', exZh: '斗笠遮陽擋雨非常好用。' },
+          { id: 'cl_hat', vi: 'Mũ / Nón', zh: '帽子', icon: '🧢', plushColor: '#fcd34d', exVi: 'Em bé đội chiếc mũ lưỡi trai.', exZh: '小朋友戴著鴨舌帽。' }
+        ]
+      },
       {
         id: 'stationery',
         name: '文具',
@@ -582,8 +826,8 @@
       },
       {
         id: 'vietnam_culture',
-        name: '越南美食與文化',
-        icon: '🍜',
+        name: '越南文化',
+        icon: '🏮',
         bgTint: '#ffe4e6',
         items: [
           { id: 'vn_pho', vi: 'Phở', zh: '越南河粉', icon: '🍜', plushColor: '#fca5a5', exVi: 'Cho tôi một tô phở bò.', exZh: '請給我一碗牛肉河粉。' },
@@ -684,13 +928,13 @@
         c.stroke();
       });
 
-      // 5. 中央白色絨毛肚兜（讓主題圖示超級清晰醒目）
-      c.fillStyle = 'rgba(255, 253, 245, 0.94)';
+      // 5. 中央白色絨毛肚兜（加大肚兜面積，讓主題圖示更清晰好辨認）
+      c.fillStyle = 'rgba(255, 253, 245, 0.96)';
       c.beginPath();
-      c.ellipse(cx, cy + 7, 36, 33, 0, 0, Math.PI * 2);
+      c.ellipse(cx, cy + 7, 41, 38, 0, 0, Math.PI * 2);
       c.fill();
-      c.lineWidth = 2;
-      c.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+      c.lineWidth = 2.5;
+      c.strokeStyle = 'rgba(245, 158, 11, 0.65)';
       c.stroke();
 
       // 6. 萌萌大眼睛與粉紅腮紅（畫在肚兜上方額頭處）
@@ -715,19 +959,22 @@
         c.fill();
       });
 
-      // 可愛微笑小嘴巴
-      c.strokeStyle = isDarkBody ? '#f8fafc' : '#78350f';
-      c.lineWidth = 2.2;
-      c.lineCap = 'round';
-      c.beginPath();
-      c.arc(cx, cy - 29, 5, 0.2 * Math.PI, 0.8 * Math.PI);
-      c.stroke();
-
-      // 7. 繪製高辨識度主題圖示（位於肚兜正中央）
-      c.font = '46px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(item.icon, cx, cy + 9);
+      // 7. 繪製高辨識度主題圖示或立體數字徽章（放大圖示尺寸，確保機台內一眼看清）
+      if (item.isNumberBadge) {
+        c.font = '900 48px "Nunito", "Noto Sans TC", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.lineWidth = 6;
+        c.strokeStyle = '#78350f';
+        c.strokeText(item.icon, cx, cy + 9);
+        c.fillStyle = '#dc2626';
+        c.fillText(item.icon, cx, cy + 9);
+      } else {
+        c.font = '56px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(item.icon, cx, cy + 9);
+      }
 
       // 8. 頂部小蝴蝶結頭飾（增加精緻度）
       c.fillStyle = '#ef4444';
@@ -784,47 +1031,108 @@
 
     /**
      * =========================================================================
-     * 3. 音效系統 (Web Audio API) 與越南語發音 (Web Speech API vi-VN)
+     * 3. 音效系統 (Web Audio API：包含娃娃機背景音樂 BGM、投幣聲、天車馬達聲)
+     *    與越南語發音 (Web Speech API vi-VN)
      * =========================================================================
      */
     const AudioSystem = {
       ctx: null,
       muted: false,
+      bgmTimer: null,
+      bgmStep: 0,
+      motorLastTime: 0,
+
       init() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (AudioCtx) this.ctx = new AudioCtx();
         }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        this.startBGM();
       },
-      playTone(freq, type = 'sine', duration = 0.12, vol = 0.12) {
+      playTone(freq, type = 'sine', duration = 0.12, vol = 0.12, delay = 0) {
         if (this.muted) return;
         try {
-          this.init();
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
           if (!this.ctx) return;
           if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime + delay;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = type;
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start();
-          osc.stop(this.ctx.currentTime + duration);
+          osc.start(now);
+          osc.stop(now + duration);
         } catch (e) {}
       },
-      playMove() { this.playTone(340, 'triangle', 0.045, 0.05); },
-      playDrop() { this.playTone(460, 'sine', 0.16, 0.1); },
+      // 啟動台灣娃娃機店經典輕快八音盒 BGM
+      startBGM() {
+        if (this.bgmTimer) return;
+        // 輕快可愛的 C 大調娃娃機旋律音符 (Hz)
+        const melody = [
+          523.25, 659.25, 783.99, 659.25,
+          587.33, 698.46, 880.00, 698.46,
+          523.25, 659.25, 783.99, 1046.50,
+          987.77, 783.99, 659.25, 587.33
+        ];
+        this.bgmTimer = setInterval(() => {
+          if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+          const note = melody[this.bgmStep % melody.length];
+          this.playTone(note, 'sine', 0.22, 0.032);
+          if (this.bgmStep % 4 === 0) {
+            this.playTone(note * 0.5, 'triangle', 0.28, 0.025);
+          }
+          this.bgmStep++;
+        }, 320);
+      },
+      // 投幣／切換主題「叮咚」聲
+      playCoin() {
+        this.init();
+        this.playTone(987.77, 'sine', 0.12, 0.14, 0);
+        this.playTone(1318.51, 'sine', 0.32, 0.15, 0.09);
+      },
+      // 天車左右移動的機械馬達聲（持續移動時節奏性發出）
+      playMotorTick() {
+        const now = Date.now();
+        if (now - this.motorLastTime < 95) return;
+        this.motorLastTime = now;
+        this.playTone(155, 'sawtooth', 0.06, 0.045);
+        this.playTone(310, 'triangle', 0.05, 0.035);
+      },
+      playMove() {
+        this.init();
+        this.playMotorTick();
+      },
+      // 爪子下放「咻——喀嚓」機台聲
+      playDrop() {
+        this.init();
+        this.playTone(520, 'triangle', 0.12, 0.11, 0);
+        this.playTone(390, 'triangle', 0.14, 0.10, 0.09);
+        this.playTone(280, 'triangle', 0.18, 0.09, 0.18);
+      },
+      // 爪子收合「喀噠」聲
+      playClawClose() {
+        this.playTone(220, 'square', 0.07, 0.07, 0);
+        this.playTone(440, 'triangle', 0.08, 0.08, 0.04);
+      },
       playSuccess() {
-        this.playTone(523.25, 'triangle', 0.12, 0.15);
-        setTimeout(() => this.playTone(659.25, 'triangle', 0.12, 0.15), 95);
-        setTimeout(() => this.playTone(783.99, 'triangle', 0.14, 0.16), 190);
-        setTimeout(() => this.playTone(1046.5, 'triangle', 0.28, 0.18), 285);
+        this.playTone(523.25, 'triangle', 0.12, 0.15, 0);
+        this.playTone(659.25, 'triangle', 0.12, 0.15, 0.095);
+        this.playTone(783.99, 'triangle', 0.14, 0.16, 0.19);
+        this.playTone(1046.5, 'triangle', 0.30, 0.18, 0.285);
       },
       playSlip() {
-        this.playTone(380, 'sawtooth', 0.14, 0.1);
-        setTimeout(() => this.playTone(230, 'sawtooth', 0.24, 0.1), 110);
+        this.playTone(380, 'sawtooth', 0.14, 0.11, 0);
+        this.playTone(230, 'sawtooth', 0.24, 0.11, 0.11);
       },
       speakVietnamese(text) {
         if (!('speechSynthesis' in window)) {
@@ -940,14 +1248,14 @@
 
     function repositionDollsOnResize() {
       if (!state.dolls.length) return;
-      const playLeft = state.chuteWidth + 30;
-      const playRight = state.width - 30;
+      const playLeft = state.chuteWidth + 36;
+      const playRight = state.width - 36;
       const span = Math.max(100, playRight - playLeft);
       state.dolls.forEach((doll, idx) => {
         if (doll !== state.grabbedDoll && !doll.fallingIntoChute) {
           const ratio = (idx + 0.5) / state.dolls.length;
           doll.x = playLeft + ratio * span + (doll.offsetJitter || 0);
-          doll.baseY = state.floorY - doll.radius - (doll.layer * 22);
+          doll.baseY = state.floorY - doll.radius * 0.92 - (doll.layer * 30);
           doll.y = doll.baseY;
         }
       });
@@ -976,18 +1284,18 @@
       elTargetChinese.textContent = state.targetItem.zh;
       updateModeVisibility();
 
-      // 先為這 6 個單字生成專屬可愛娃娃圖，再放入娃娃機台
-      const playLeft = state.chuteWidth + 32;
-      const playRight = state.width - 32;
+      // 先為這 6 個單字生成專屬可愛娃娃圖，再放入娃娃機台（放大娃娃半徑讓圖案超清楚）
+      const playLeft = state.chuteWidth + 36;
+      const playRight = state.width - 36;
       const step = (playRight - playLeft) / selected.length;
 
       state.dolls = selected.map((item, idx) => {
         const imgEl = getDollImageElement(item, theme.id);
-        const radius = Math.min(28, Math.max(22, state.width * 0.062));
+        const radius = Math.min(36, Math.max(27, state.width * 0.08));
         const layer = idx % 2 === 1 ? 1 : 0;
-        const jitter = (Math.random() - 0.5) * 8;
+        const jitter = (Math.random() - 0.5) * 6;
         const x = playLeft + step * (idx + 0.5) + jitter;
-        const baseY = state.floorY - radius - (layer * 20);
+        const baseY = state.floorY - radius * 0.92 - (layer * 30);
         return {
           item,
           imgEl,
@@ -998,7 +1306,7 @@
           layer,
           offsetJitter: jitter,
           vy: 0,
-          rotation: (Math.random() - 0.5) * 0.22,
+          rotation: (Math.random() - 0.5) * 0.18,
           fallingIntoChute: false,
           collected: false
         };
@@ -1074,9 +1382,11 @@
       if (state.clawState === 'IDLE') {
         if (state.moveLeft) {
           state.clawX = Math.max(state.clawMinX, state.clawX - state.clawSpeedX);
+          AudioSystem.playMotorTick();
         }
         if (state.moveRight) {
           state.clawX = Math.min(state.clawMaxX, state.clawX + state.clawSpeedX);
+          AudioSystem.playMotorTick();
         }
         state.clawOpenAngle = 0.45 + Math.sin(Date.now() * 0.005) * 0.04;
       } else if (state.clawState === 'DROPPING') {
@@ -1102,6 +1412,7 @@
         const maxDropY = state.floorY - 38;
         if (hitDoll || state.clawY >= maxDropY) {
           state.clawState = 'GRABBING';
+          AudioSystem.playClawClose();
           if (hitDoll) {
             state.grabbedDoll = hitDoll;
             const alignOffset = Math.abs(hitDoll.x - state.clawX);
@@ -1279,15 +1590,15 @@
       const h = state.height;
       ctx.clearRect(0, 0, w, h);
 
-      // 1. 機台內部溫暖背板
+      // 1. 機台內部明亮夢幻櫥窗背板（模擬娃娃機店 LED 燈箱背景）
       const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-      bgGrad.addColorStop(0, '#2a0e12');
-      bgGrad.addColorStop(0.55, '#42151b');
-      bgGrad.addColorStop(1, '#1f090c');
+      bgGrad.addColorStop(0, '#3b1548');
+      bgGrad.addColorStop(0.5, '#581c4f');
+      bgGrad.addColorStop(1, '#2d112b');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // 2. 背景主題浮水印
+      // 2. 機台內部 LED 燈條與店面背景裝飾
       drawBackgroundDecor(w, h);
 
       // 3. 頂部橫向滑軌
@@ -1338,18 +1649,48 @@
 
     function drawBackgroundDecor(w, h) {
       ctx.save();
-      const glow = ctx.createRadialGradient(w * 0.58, h * 0.42, 10, w * 0.58, h * 0.42, w * 0.48);
-      glow.addColorStop(0, 'rgba(251, 191, 36, 0.15)');
+      // 機台內部左右兩側垂直 LED 燈柱
+      const leftLed = ctx.createLinearGradient(0, 0, 26, 0);
+      leftLed.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+      leftLed.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = leftLed;
+      ctx.fillRect(0, 0, 26, h);
+
+      const rightLed = ctx.createLinearGradient(w - 26, 0, w, 0);
+      rightLed.addColorStop(0, 'rgba(56, 189, 248, 0)');
+      rightLed.addColorStop(1, 'rgba(56, 189, 248, 0.45)');
+      ctx.fillStyle = rightLed;
+      ctx.fillRect(w - 26, 0, 26, h);
+
+      // 中央暖黃聚光燈光暈
+      const glow = ctx.createRadialGradient(w * 0.58, h * 0.42, 10, w * 0.58, h * 0.42, w * 0.52);
+      glow.addColorStop(0, 'rgba(254, 240, 138, 0.24)');
       glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = 'rgba(253, 230, 138, 0.08)';
+      // 櫥窗背板菱格紋路（娃娃機店常見反光背板）
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      for (let gx = 20; gx < w; gx += 36) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 36);
+        ctx.lineTo(gx, h - 26);
+        ctx.stroke();
+      }
+      for (let gy = 50; gy < h - 26; gy += 36) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.14)';
       ctx.font = '900 22px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`${state.currentTheme.icon} ${state.currentTheme.name}`, w * 0.6, h * 0.38);
+      ctx.fillText(`${state.currentTheme.icon} ${state.currentTheme.name}`, w * 0.6, h * 0.34);
       ctx.font = '700 12px "Noto Sans TC", sans-serif';
-      ctx.fillText('葉子教室・LÁ VIỆT NAM', w * 0.6, h * 0.45);
+      ctx.fillText('葉子教室・LÁ VIỆT NAM', w * 0.6, h * 0.41);
       ctx.restore();
     }
 
@@ -1406,10 +1747,10 @@
         ctx.restore();
       }
 
-      // 繪製預先生成的 Q 版可愛娃娃精靈圖
-      const drawSize = r * 2.45;
+      // 繪製預先生成的 Q 版可愛娃娃精靈圖（加大顯示比例讓娃娃細節更清晰）
+      const drawSize = r * 2.65;
       if (doll.imgEl && doll.imgEl.complete && doll.imgEl.naturalWidth > 0) {
-        ctx.drawImage(doll.imgEl, -drawSize / 2, -drawSize / 2 - 2, drawSize, drawSize);
+        ctx.drawImage(doll.imgEl, -drawSize / 2, -drawSize / 2 - 3, drawSize, drawSize);
       } else {
         // 備援圓形圖示
         ctx.fillStyle = doll.item.plushColor || '#fde047';
@@ -1521,10 +1862,11 @@
         `;
 
         btn.addEventListener('click', () => {
+          AudioSystem.playCoin();
           state.currentTheme = theme;
           closeThemesModal();
           generateDollsForCurrentTheme();
-          showToast(`🎮 已切換至「${theme.name}」主題機台！`);
+          showToast(`🪙 已投幣切換至「${theme.name}」主題機台！`);
         });
 
         grid.appendChild(btn);
@@ -1548,6 +1890,15 @@
       document.getElementById('cardChinese').textContent = item.zh;
       document.getElementById('cardExample').textContent = item.exVi;
       document.getElementById('cardExampleZh').textContent = item.exZh;
+
+      const noteBox = document.getElementById('cardNoteBox');
+      const noteText = document.getElementById('cardNote');
+      if (item.note) {
+        noteText.textContent = item.note;
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
 
       modalLearn.classList.remove('hidden');
       modalLearn.classList.add('flex');
@@ -1734,9 +2085,10 @@
     });
 
     document.getElementById('btnMute').addEventListener('click', (e) => {
+      AudioSystem.init();
       AudioSystem.muted = !AudioSystem.muted;
       e.currentTarget.textContent = AudioSystem.muted ? '🔇' : '🔊';
-      showToast(AudioSystem.muted ? '🔇 已開啟靜音' : '🔊 已開啟機台音效');
+      showToast(AudioSystem.muted ? '🔇 已靜音機台背景音樂與音效' : '🔊 已開啟娃娃機店音樂與機台音效');
     });
 
     document.getElementById('btnOpenThemes').addEventListener('click', openThemesModal);
@@ -1745,6 +2097,79 @@
     document.getElementById('btnOpenCollection').addEventListener('click', openCollectionModal);
     document.getElementById('btnCloseCollection').addEventListener('click', closeCollectionModal);
     document.getElementById('btnCloseCollectionBottom').addEventListener('click', closeCollectionModal);
+
+    // ================= 全螢幕切換控制（支援原生 Fullscreen API 與 iOS/iframe 滿版備援） =================
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const fullscreenIcon = document.getElementById('fullscreenIcon');
+    const fullscreenText = document.getElementById('fullscreenText');
+    let pseudoFullscreen = false;
+
+    function updateFullscreenUI(isFull) {
+      if (isFull) {
+        document.body.classList.add('is-fullscreen');
+        fullscreenIcon.textContent = '🗗';
+        fullscreenText.textContent = '退出全螢幕';
+        btnFullscreen.title = '退出全螢幕';
+      } else {
+        document.body.classList.remove('is-fullscreen');
+        fullscreenIcon.textContent = '⛶';
+        fullscreenText.textContent = '全螢幕';
+        btnFullscreen.title = '放大全螢幕';
+      }
+      setTimeout(resizeCanvas, 80);
+    }
+
+    async function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const isNativeFull = Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement
+      );
+
+      if (isNativeFull || pseudoFullscreen) {
+        // 退出全螢幕
+        pseudoFullscreen = false;
+        try {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch (err) {}
+        updateFullscreenUI(false);
+        showToast('🗗 已退出全螢幕模式');
+      } else {
+        // 進入全螢幕
+        try {
+          if (docEl.requestFullscreen) {
+            await docEl.requestFullscreen();
+            updateFullscreenUI(true);
+            showToast('⛶ 已切換至全螢幕教學模式！');
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+            updateFullscreenUI(true);
+            showToast('⛶ 已切換至全螢幕教學模式！');
+          } else {
+            throw new Error('Fallback to pseudo fullscreen');
+          }
+        } catch (err) {
+          // 若在部分手機 Safari 或受限 iframe 中無法呼叫原生全螢幕，自動啟用滿版聚焦模式
+          pseudoFullscreen = true;
+          updateFullscreenUI(true);
+          showToast('⛶ 已切換至滿版聚焦模式！');
+        }
+      }
+    }
+
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      const active = Boolean(document.fullscreenElement);
+      if (!active) pseudoFullscreen = false;
+      updateFullscreenUI(active);
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      const active = Boolean(document.webkitFullscreenElement);
+      if (!active) pseudoFullscreen = false;
+      updateFullscreenUI(active);
+    });
 
     // 啟動遊戲
     window.addEventListener('resize', resizeCanvas);
