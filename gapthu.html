@@ -371,12 +371,179 @@ SOFTWARE.
       #learnBody { padding: 5px !important; }
     }
 
+
+    /* 霓虹街機遊戲廳：慢速燈光脈動，不干擾機台操作。 */
+    body { background: #100c28; isolation: isolate; }
+    .arcade-shop-bg {
+      background:
+        radial-gradient(ellipse at 9% 30%, rgba(255,40,205,.38), transparent 34%),
+        radial-gradient(ellipse at 92% 25%, rgba(0,218,255,.35), transparent 31%),
+        radial-gradient(ellipse at 55% 10%, rgba(138,75,255,.30), transparent 35%),
+        linear-gradient(180deg,#100a25 0%,#24113f 48%,#190c2d 77%,#090b1c 100%);
+    }
+    .arcade-shop-bg::before {
+      height: 12px;
+      background: repeating-linear-gradient(100deg,#ff4bcc 0 34px,#ffe184 34px 68px,#4ceeff 68px 102px,#b68dff 102px 136px);
+      background-size: 272px 100%;
+      box-shadow: 0 3px 8px #fc72ff,0 5px 28px #cc4bff,0 12px 72px #6e73ff;
+      animation: arcade-strip 7s linear infinite;
+      opacity: .94;
+    }
+    .arcade-shop-bg::after {
+      height: 31vh;
+      bottom: -6vh;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 68px, rgba(255,63,213,.16) 69px 71px, transparent 72px 140px, rgba(64,228,255,.14) 141px 143px),
+        repeating-linear-gradient(0deg, transparent 0 28px,rgba(155,106,255,.14) 29px 30px),
+        linear-gradient(90deg, rgba(246,50,218,.21), transparent 42%, transparent 62%,rgba(26,213,255,.20)),
+        linear-gradient(180deg,#24163d,#0b0c1d);
+      border-top: 2px solid rgba(211,126,255,.46);
+      box-shadow: 0 -5px 28px rgba(169,74,255,.22);
+      transform: perspective(400px) rotateX(28deg);
+      transform-origin: center bottom;
+    }
+    .arcade-halo {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at 5% 15%,rgba(255,89,207,.34),transparent 32%),
+                  radial-gradient(ellipse at 95% 38%,rgba(58,226,255,.27),transparent 35%),
+                  radial-gradient(ellipse at 48% 89%,rgba(166,102,255,.23),transparent 44%);
+      animation: arcade-halo-pulse 6s ease-in-out infinite alternate;
+    }
+    .shop-machines-row { bottom: 17vh; height: 300px; opacity: .76; filter: blur(.25px); }
+    .bg-claw-cabinet {
+      width: 125px; height: 250px; border-width: 3px; border-color: #ff8de0;
+      background: linear-gradient(180deg,#512456 0%,#d337ac 16%,#251b50 17%,#37265b 65%,#992b89 66%,#481030 100%);
+      box-shadow: inset 0 0 12px #ef5fccee,0 0 10px #ff58cd9c,0 0 27px #ff4bcbb0,0 22px 45px #e72da13d;
+      animation: arcade-cabinet-pulse 4.8s ease-in-out infinite alternate;
+    }
+    .bg-claw-cabinet:nth-child(even) {
+      background: linear-gradient(180deg,#12517b 0%,#20adcf 16%,#153b60 17%,#1d355a 65%,#147293 66%,#102e56 100%);
+      border-color: #66f1ff;
+      box-shadow: inset 0 0 12px #67e8f9bf,0 0 11px #22d3eeaa,0 0 25px #1dd8da80,0 22px 45px #1ed6d63d;
+      animation-delay: -2.4s;
+    }
+    .bg-claw-cabinet::before { text-shadow: 0 0 9px #fff,0 0 16px #ffb8f0; font-size: 12px; letter-spacing: 3px; }
+    .bg-claw-cabinet::after {
+      content: ''; position: absolute; left: 8%; right: 8%; top: 21%; bottom: 29%;
+      border-radius: 5px; border: 2px solid #f3e8ffa1;
+      background: radial-gradient(circle at 16% 85%, #fbbf24 0 10px,transparent 11px),
+        radial-gradient(circle at 42% 88%, #fd8cda 0 13px,transparent 14px),
+        radial-gradient(circle at 70% 86%, #65e6ff 0 11px,transparent 12px),
+        linear-gradient(110deg,rgba(255,255,255,.17),transparent 32%,transparent 64%,rgba(255,255,255,.12)),
+        linear-gradient(180deg,rgba(145,68,255,.13),rgba(28,11,50,.8));
+      box-shadow: inset 0 0 18px #d8b4fe70,0 0 8px #fff4;
+    }
+    .machine-frame { box-shadow: 0 12px 32px #0008,0 0 18px #f59e0b45,0 0 36px #f472b62b; }
+    #machinePanel { border-color:#f6c04a; }
+    @keyframes arcade-strip { to { background-position: 272px 0; } }
+    @keyframes arcade-halo-pulse { from { opacity:.45; } to { opacity:.88; } }
+    @keyframes arcade-cabinet-pulse { from { filter:brightness(.85); } to { filter:brightness(1.12); } }
+    @media (prefers-reduced-motion: reduce) {
+      .arcade-shop-bg::before, .arcade-halo,.bg-claw-cabinet,.bulb-odd,.bulb-even { animation: none !important; }
+    }
+    /* 集中控制台：按鈕之間維持短距離，適合手機及教室觸控螢幕。 */
+    #controlPanel { display: flex; position: relative; justify-content:center!important; align-items:center; }
+    #clawButtons { display:flex; align-items:center; justify-content:center; gap:8px!important; width:auto; max-width:100%; }
+    #btnLeft,#btnRight { width:72px!important; height:48px; flex:0 0 auto; }
+    #btnGrab { width:130px!important; height:48px; flex:0 0 auto!important; }
+    #controlHint { display:none!important; }
+    @media (min-width:1100px) and (min-height:541px) {
+      #controlHint { display:block!important; position:absolute; right:12px; }
+    }
+    @media (max-width:480px) {
+      #clawButtons { gap:7px!important; }
+      #btnLeft,#btnRight { width:56px!important; }
+      #btnGrab { width:108px!important; }
+      #btnStudy,#btnToggleMode { font-size:10px; padding:3px 5px; }
+    }
+    @media (max-width:350px) {
+      #btnLeft,#btnRight { width:50px!important; }
+      #btnGrab { width:97px!important; }
+    }
+    @media (orientation:landscape) and (max-height:540px) {
+      #btnLeft,#btnRight { width:60px!important; }
+      #btnGrab { width:112px!important; }
+      #btnStudy,#btnToggleMode { font-size:10px; padding:3px 5px; }
+    }
+    #btnStudy, #btnToggleMode { white-space: nowrap; touch-action: manipulation; }
+    #targetChinese.hidden { display:none!important; }
+    /* 單字學習空間，同樣固定於一頁：卡片分頁，而不是向下捲動。 */
+    #modalStudy {
+      position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center;
+      background:rgba(13,8,30,.88); backdrop-filter:blur(7px);
+      padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+              max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+      overflow:hidden;
+    }
+    #modalStudy.hidden {display:none!important;}
+    #studyRoom {
+      width:min(1040px,100%); height:min(840px,100%); min-height:0; display:flex; flex-direction:column;
+      border:2px solid #bda3fc; border-radius:22px; overflow:hidden; color:#fdf4ff;
+      background:linear-gradient(155deg,#35205a,#201535 62%,#15162f);
+      box-shadow: 0 0 32px #b07aff50,0 18px 70px #0009;
+    }
+    .study-header { flex-shrink:0; padding:12px 18px 9px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #b39af155; }
+    .study-kicker { color:#f9d778; font-size:12px; font-weight:900; }
+    #studyTitle { color:#fff; font-weight:900; font-size:clamp(20px,3vw,30px); line-height:1.18; margin:3px 0 4px; }
+    #studyProgressText { color:#d8c8f5; font-size:12px; font-weight:700; margin:0; }
+    .study-back { background:#fff1; border:1px solid #c9b5ff55; padding:8px 12px; border-radius:9px; font-weight:800; white-space:nowrap; min-height:40px; }
+    .study-instruction { color:#e3d7fa; font-size:13px; font-weight:600; padding:7px 18px 4px; flex-shrink:0; }
+    #studyGrid { flex:1; min-height:0; display:grid; gap:10px; margin:8px 14px 12px; align-items:stretch; }
+    .study-card {
+      min-width:0; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:8px; border:1.5px solid #d8c5ff; border-radius:13px; background:linear-gradient(135deg,#fffdf7,#eee8fc);
+      color:#402370; box-shadow:0 3px 13px #0004; text-align:center; gap:3px;
+      transition:border-color .15s,background .15s,transform .15s;
+    }
+    .study-card:hover,.study-card:focus-visible { border-color:#ffd166; background:#fff1d4; outline:2px solid #fbc04d; }
+    .study-card:active {transform:scale(.97);}
+    .study-card.is-heard {border-color:#91d6b4;}
+    .study-card img { display:block; flex:1 1 0; min-height:22px; width:100%; max-height:156px; object-fit:contain; margin:0 auto; }
+    .study-word { font-weight:900; font-size:clamp(14px,1.85vw,21px); line-height:1.15; color:#542a79; overflow-wrap:anywhere; }
+    .study-chinese { font-weight:700; color:#4d4a59; font-size:clamp(11px,1.35vw,15px); line-height:1.15; overflow-wrap:anywhere; }
+    .study-audio { color:#176a4e; background:#d8f7e7; border-radius:999px; padding:3px 7px; font-size:11px; font-weight:800; line-height:1.2; }
+    .study-footer { flex-shrink:0; padding:10px 14px; border-top:1px solid #b39af155; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#161128; }
+    .study-pagination { display:flex; gap:8px; align-items:center; font-size:13px; color:#e9ddff; font-weight:800; }
+    .study-pagination button { width:42px;height:42px;border-radius:9px;background:#7852bc;border:1px solid #c7a4ff;font-size:18px; }
+    .study-pagination button:disabled { opacity:.35; cursor:not-allowed; }
+    #studyPageLabel {min-width:48px;text-align:center;white-space:nowrap;}
+    #btnStartGame { min-height:46px; min-width:154px; border-radius:11px; padding:8px 18px; background:linear-gradient(180deg,#ffe184,#f6b92e); color:#3c2016; font-weight:900; box-shadow:0 3px 0 #92602a,0 0 14px #ffe1843a; }
+    @media (max-width:480px) {
+      #studyRoom {border-radius:15px;}
+      .study-header {padding:9px 10px 7px;}
+      .study-instruction {padding:5px 10px 2px;font-size:12px;}
+      #studyGrid {gap:7px;margin:5px 8px 8px;}
+      .study-card {padding:5px;gap:2px;}
+      .study-card img {max-height:120px;}
+      .study-footer {padding:8px;gap:5px;}
+      .study-pagination {gap:5px;}
+      .study-pagination button {width:34px;height:40px;}
+      #studyPageLabel {min-width:40px;}
+      #btnStartGame {min-width:125px;padding:7px 10px;font-size:14px;}
+    }
+    @media (orientation: landscape) and (max-height:540px) {
+      #studyRoom {height:100%;}
+      .study-header {padding:6px 12px;}
+      #studyTitle {font-size:19px;margin:1px 0;}
+      .study-kicker,#studyProgressText {font-size:11px;}
+      .study-instruction {padding:3px 12px 0;font-size:11px;}
+      #studyGrid {gap:7px;margin:5px 9px;}
+      .study-card {padding:5px;gap:2px;}
+      .study-word {font-size:14px;}
+      .study-chinese {font-size:11px;}
+      .study-audio {font-size:10px;padding:2px 6px;}
+      .study-footer {padding:5px 9px;}
+      .study-pagination button {height:36px;width:38px;}
+      #btnStartGame {min-height:40px;font-size:14px;}
+    }
+
   </style>
 </head>
 <body class="px-2 py-2 sm:py-3 justify-between">
 
   <!-- 娃娃機店實境背景 -->
   <div class="arcade-shop-bg" aria-hidden="true"></div>
+  <div class="arcade-halo" aria-hidden="true"></div>
   <div class="shop-machines-row" aria-hidden="true">
     <div class="bg-claw-cabinet"></div>
     <div class="bg-claw-cabinet"></div>
@@ -468,16 +635,16 @@ SOFTWARE.
     <section id="taskPanel" class="bg-[#fdf6e3] text-stone-800 rounded-2xl p-2.5 border-2 border-amber-500 shadow-lg flex items-center justify-between gap-2">
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="bg-red-700 text-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-full">目標娃娃</span>
-          <button id="btnToggleMode" class="text-[11px] bg-amber-200/80 hover:bg-amber-300 text-amber-950 px-2 py-0.5 rounded-md font-bold transition">
-            👁️ 隱藏中文（純聽力）
+          <button id="btnStudy" type="button" class="bg-red-700 hover:bg-red-800 text-amber-100 text-[11px] font-bold px-2 py-1 rounded-md" title="學習本主題全部單字">📖 單字學習</button>
+          <button id="btnToggleMode" type="button" aria-expanded="false" class="text-[11px] bg-amber-200/80 hover:bg-amber-300 text-amber-950 px-2 py-0.5 rounded-md font-bold transition">
+            💡 中文提示
           </button>
         </div>
 
         <div class="mt-1 flex items-baseline gap-2 flex-wrap">
           <span id="targetVietnamese" class="text-xl sm:text-2xl font-black text-red-800 tracking-tight">Cây bút</span>
-          <span id="targetChinese" class="text-sm sm:text-base font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-lg border border-emerald-300">筆</span>
-          <span id="listeningModeHint" class="hidden text-xs font-bold text-amber-700 italic">🎧 請點擊喇叭聽發音找出娃娃！</span>
+          <span id="targetChinese" class="hidden text-sm sm:text-base font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-lg border border-emerald-300">筆</span>
+          <span id="listeningModeHint" class="hidden text-xs font-bold text-amber-700 italic"></span>
         </div>
       </div>
 
@@ -503,28 +670,22 @@ SOFTWARE.
         </div>
       </div>
 
-      <!-- 機台下方實體街機操作面板 -->
-      <div id="controlPanel" class="mt-2 bg-gradient-to-b from-red-950 to-stone-950 rounded-xl p-2 border border-amber-500/40 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <button id="btnLeft" class="arcade-btn btn-dir w-14 h-12 sm:w-16 rounded-xl flex flex-col items-center justify-center text-white font-black">
-            <span class="text-lg leading-none">⬅️</span>
-            <span class="text-[10px] mt-0.5">左移</span>
+      <!-- 集中排列的街機操作鍵：方向鍵與下抓緊鄰。 -->
+      <div id="controlPanel" class="bg-gradient-to-b from-red-950 to-stone-950 rounded-xl border border-amber-500/40">
+        <div id="clawButtons">
+          <button id="btnLeft" type="button" title="長按向左移動（← / A）" class="arcade-btn btn-dir rounded-xl flex flex-col items-center justify-center text-white font-black">
+            <span class="text-lg leading-none">⬅️</span><span class="text-xs mt-0.5">左移</span>
           </button>
-          <button id="btnRight" class="arcade-btn btn-dir w-14 h-12 sm:w-16 rounded-xl flex flex-col items-center justify-center text-white font-black">
-            <span class="text-lg leading-none">➡️</span>
-            <span class="text-[10px] mt-0.5">右移</span>
+          <button id="btnRight" type="button" title="長按向右移動（→ / D）" class="arcade-btn btn-dir rounded-xl flex flex-col items-center justify-center text-white font-black">
+            <span class="text-lg leading-none">➡️</span><span class="text-xs mt-0.5">右移</span>
+          </button>
+          <button id="btnGrab" type="button" title="下抓（空白鍵）" class="arcade-btn btn-grab rounded-xl flex items-center justify-center gap-1.5 text-red-950 font-black text-base sm:text-lg tracking-wider">
+            <span>👇</span><span>下抓！</span>
           </button>
         </div>
-
-        <div class="hidden sm:flex flex-col items-center text-center text-[11px] text-amber-200/75 leading-tight">
-          <span>長按左右按鈕／鍵盤 ◀ ▶</span>
-          <span>點擊下抓／空白鍵 Space</span>
+        <div id="controlHint" class="text-center text-[11px] text-amber-200/75 leading-tight">
+          長按左右鍵移動<br>空白鍵即可下抓
         </div>
-
-        <button id="btnGrab" class="arcade-btn btn-grab flex-1 sm:flex-initial sm:w-36 h-12 rounded-xl flex items-center justify-center gap-1.5 text-red-950 font-black text-base sm:text-lg tracking-wider">
-          <span>👇</span>
-          <span>下抓！</span>
-        </button>
       </div>
     </main>
   </div>
@@ -552,6 +713,30 @@ SOFTWARE.
       <div class="p-2.5 bg-black/45 border-t border-amber-500/30 text-center text-[11px] text-amber-200/80">
         共 20 大主題・212 款專屬 Q 版可愛布偶等你來收集！
       </div>
+    </div>
+  </div>
+
+  <!-- ================= 主題單字學習空間：先學習，再進入遊戲 ================= -->
+  <div id="modalStudy" class="hidden" role="dialog" aria-modal="true" aria-labelledby="studyTitle">
+    <div id="studyRoom">
+      <header class="study-header">
+        <div class="study-heading">
+          <div class="study-kicker" id="studyThemeName"></div>
+          <h2 id="studyTitle">單字學習空間</h2>
+          <p id="studyProgressText" aria-live="polite"></p>
+        </div>
+        <button id="btnStudyBack" type="button" class="study-back">⇦ 主題</button>
+      </header>
+      <div class="study-instruction">點擊娃娃圖片，聽越南語發音。</div>
+      <div id="studyGrid" aria-label="本主題單字"></div>
+      <footer class="study-footer">
+        <div class="study-pagination">
+          <button id="btnStudyPrev" aria-label="上一頁" type="button">◀</button>
+          <span id="studyPageLabel" aria-live="polite">1 / 1</span>
+          <button id="btnStudyNext" aria-label="下一頁" type="button">▶</button>
+        </div>
+        <button id="btnStartGame" type="button">開始遊戲　▶</button>
+      </footer>
     </div>
   </div>
 
@@ -1124,7 +1309,7 @@ SOFTWARE.
           987.77, 783.99, 659.25, 587.33
         ];
         this.bgmTimer = setInterval(() => {
-          if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+          if (this.muted || this.studyQuiet || !this.ctx || this.ctx.state !== 'running') return;
           const note = melody[this.bgmStep % melody.length];
           this.playTone(note, 'sine', 0.22, 0.032);
           if (this.bgmStep % 4 === 0) {
@@ -1210,7 +1395,8 @@ SOFTWARE.
       guaranteeCount: 0,
       unlockedIds: new Set(),
       targetItem: null,
-      listeningOnlyMode: false, // true = 隱藏中文提示，純聽越南語找娃娃
+      showChineseHint: false, // 每題預設隱藏中文；按中文提示才顯示
+      hasStartedPlay: false,
 
       width: 440,
       height: 380,
@@ -1326,7 +1512,8 @@ SOFTWARE.
         ? uncollected[Math.floor(Math.random() * uncollected.length)]
         : selected[Math.floor(Math.random() * selected.length)];
 
-      // 更新任務提示板
+      // 每次新題目重新隱藏中文
+      state.showChineseHint = false;
       elTargetVietnamese.textContent = state.targetItem.vi;
       elTargetChinese.textContent = state.targetItem.zh;
       updateModeVisibility();
@@ -1363,15 +1550,10 @@ SOFTWARE.
     }
 
     function updateModeVisibility() {
-      if (state.listeningOnlyMode) {
-        elTargetChinese.classList.add('hidden');
-        elListeningModeHint.classList.remove('hidden');
-        elBtnToggleMode.textContent = '👀 顯示中文提示';
-      } else {
-        elTargetChinese.classList.remove('hidden');
-        elListeningModeHint.classList.add('hidden');
-        elBtnToggleMode.textContent = '🎧 隱藏中文（純聽力）';
-      }
+      elTargetChinese.classList.toggle('hidden', !state.showChineseHint);
+      elListeningModeHint.classList.add('hidden');
+      elBtnToggleMode.textContent = state.showChineseHint ? '🙈 隱藏中文' : '💡 中文提示';
+      elBtnToggleMode.setAttribute('aria-expanded', String(state.showChineseHint));
     }
 
     function updateStatsUI() {
@@ -1408,7 +1590,7 @@ SOFTWARE.
      * =========================================================================
      */
     function triggerGrab() {
-      if (state.clawState !== 'IDLE') return;
+      if (!state.hasStartedPlay || state.clawState !== 'IDLE' || visibleModal(modalStudy) || visibleModal(modalThemes) || visibleModal(modalLearn) || visibleModal(modalCollection)) return;
       AudioSystem.playDrop();
       state.clawState = 'DROPPING';
       state.moveLeft = false;
@@ -1591,7 +1773,7 @@ SOFTWARE.
         updateStatsUI();
 
         AudioSystem.speakVietnamese(caughtItem.vi);
-        showToast(`😅 夾到「${caughtItem.vi} (${caughtItem.zh})」囉！目標是「${state.targetItem.vi}」`, 3500);
+        showToast(`😅 夾到「${caughtItem.vi}${state.showChineseHint ? " ("+caughtItem.zh+")" : ""}」囉！目標是「${state.targetItem.vi}」`, 3500);
 
         setTimeout(() => {
           const doll = state.dolls.find(d => d.item.id === caughtItem.id);
@@ -1873,9 +2055,16 @@ SOFTWARE.
       ctx.restore();
     }
 
-    function gameLoop() {
-      updatePhysics();
-      drawScene();
+    let lastSceneDraw = 0;
+    function gameLoop(now = performance.now()) {
+      const overlayOpen = visibleModal(modalStudy) || visibleModal(modalThemes) ||
+                          visibleModal(modalCollection) || visibleModal(modalLearn);
+      const busy=state.clawState !== 'IDLE' || state.dolls.some(d=>d.fallingIntoChute&&!d.collected);
+      if (!overlayOpen || busy || now-lastSceneDraw >= 180) {
+        updatePhysics();
+        drawScene();
+        lastSceneDraw=now;
+      }
       requestAnimationFrame(gameLoop);
     }
 
@@ -1887,6 +2076,7 @@ SOFTWARE.
     const modalThemes = document.getElementById('modalThemes');
     const modalLearn = document.getElementById('modalLearn');
     const modalCollection = document.getElementById('modalCollection');
+    const modalStudy = document.getElementById('modalStudy');
 
     function renderThemeGrid() {
       const grid = document.getElementById('themeGrid');
@@ -1910,11 +2100,8 @@ SOFTWARE.
         `;
 
         btn.addEventListener('click', () => {
-          AudioSystem.playCoin();
-          state.currentTheme = theme;
           closeThemesModal();
-          generateDollsForCurrentTheme();
-          showToast(`🪙 已投幣切換至「${theme.name}」主題機台！`);
+          openStudySpace(theme, false);
         });
 
         grid.appendChild(btn);
@@ -1922,6 +2109,10 @@ SOFTWARE.
     }
 
     function openThemesModal() {
+      if (state.clawState !== 'IDLE' || state.dolls.some(d=>d.fallingIntoChute && !d.collected)) {
+        showToast('請等這次夾取完成再切換主題'); return;
+      }
+      resetMovement();
       renderThemeGrid();
       modalThemes.classList.remove('hidden');
       modalThemes.classList.add('flex');
@@ -1931,6 +2122,117 @@ SOFTWARE.
       modalThemes.classList.add('hidden');
       modalThemes.classList.remove('flex');
     }
+
+    let studyTheme = null, studyResume = false, studyPage = 0, studyColumns = 0, studyRows = 0, studyPageSize = 1;
+    const studyProgress = new Map();
+    const studyGrid = document.getElementById('studyGrid');
+    const btnStudyPrev = document.getElementById('btnStudyPrev');
+    const btnStudyNext = document.getElementById('btnStudyNext');
+    const btnStartGame = document.getElementById('btnStartGame');
+    function visibleModal(el) { return !el.classList.contains('hidden'); }
+    function updateStudyProgress() {
+      if (!studyTheme) return;
+      const heard = studyProgress.get(studyTheme.id) || new Set();
+      document.getElementById('studyProgressText').textContent =
+        '共 '+studyTheme.items.length+' 個單字・已聽 '+heard.size+' / '+studyTheme.items.length;
+    }
+    function studyLayout() {
+      const w=Math.min(studyGrid.clientWidth, Math.max(120,window.innerWidth-32));
+      const h=Math.min(studyGrid.clientHeight, Math.max(90,window.innerHeight-110));
+      const cols = w >= 850 ? 5 : w >= 650 ? 4 : w >= 450 ? 3 : 2;
+      const desiredHeight = window.innerHeight <= 420 ? 133 : (w <= 450 ? 140 : 155);
+      const rows = Math.max(1, Math.min(w <= 450 ? 3 : 2, Math.floor((h+8)/(desiredHeight+8))));
+      return {cols,rows};
+    }
+    function renderStudyPage() {
+      if (!studyTheme || !visibleModal(modalStudy)) return;
+      const {cols,rows}=studyLayout();
+      const oldFirst = studyPage * studyPageSize;
+      if (cols !== studyColumns || rows !== studyRows) {
+        studyColumns=cols; studyRows=rows; studyPageSize=cols*rows;
+        studyPage=Math.floor(oldFirst/studyPageSize);
+      }
+      const pageCount=Math.max(1,Math.ceil(studyTheme.items.length/studyPageSize));
+      studyPage=Math.min(Math.max(0,studyPage),pageCount-1);
+      studyGrid.style.gridTemplateColumns='repeat('+studyColumns+', minmax(0,1fr))';
+      studyGrid.style.gridTemplateRows='repeat('+studyRows+', minmax(0,1fr))';
+      studyGrid.replaceChildren();
+      const heard=studyProgress.get(studyTheme.id);
+      for (const item of studyTheme.items.slice(studyPage*studyPageSize,(studyPage+1)*studyPageSize)) {
+        const btn=document.createElement('button'); btn.type='button'; btn.className='study-card'+(heard.has(item.id)?' is-heard':'');
+        btn.dataset.itemId=item.id;
+        btn.setAttribute('aria-label',item.vi+'，'+item.zh+'，播放越南語發音');
+        const img=document.createElement('img'); img.src=getCuteDollDataURL(item,studyTheme.id); img.alt='';
+        const vi=document.createElement('span'); vi.className='study-word'; vi.textContent=item.vi;
+        const zh=document.createElement('span'); zh.className='study-chinese'; zh.textContent=item.zh;
+        const audio=document.createElement('span'); audio.className='study-audio'; audio.textContent=heard.has(item.id)?'✓ 已聽・再聽':'🔊 聽發音';
+        btn.append(img,vi,zh,audio);
+        btn.addEventListener('click',()=>{
+          AudioSystem.speakVietnamese(item.vi);
+          heard.add(item.id); btn.classList.add('is-heard');audio.textContent='✓ 已聽・再聽';updateStudyProgress();
+        });
+        studyGrid.appendChild(btn);
+      }
+      document.getElementById('studyPageLabel').textContent=(studyPage+1)+' / '+pageCount;
+      btnStudyPrev.disabled=studyPage===0; btnStudyNext.disabled=studyPage>=pageCount-1;
+      updateStudyProgress();
+    }
+    function openStudySpace(theme, resume=false) {
+      if (state.clawState !== 'IDLE' || state.dolls.some(d=>d.fallingIntoChute && !d.collected)) {
+        showToast('請等夾取完成再進入學習區');return;
+      }
+      resetMovement();
+      closeThemesModal();
+      AudioSystem.studyQuiet=true;
+      studyTheme=theme; studyResume=resume; studyPage=0; studyPageSize=1; studyColumns=0; studyRows=0;
+      if (!studyProgress.has(theme.id)) studyProgress.set(theme.id,new Set());
+      document.getElementById('studyThemeName').textContent=theme.icon+' '+theme.name;
+      btnStartGame.textContent=resume?'繼續遊戲　▶':'開始遊戲　▶';
+      modalStudy.classList.remove('hidden');
+      renderStudyPage();
+      requestAnimationFrame(renderStudyPage);
+    }
+    function closeStudySpace() {
+      modalStudy.classList.add('hidden');
+      AudioSystem.studyQuiet=false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+    function beginStudyGame() {
+      if (!studyTheme) return;
+      closeStudySpace();
+      if (studyResume && state.hasStartedPlay && state.currentTheme.id===studyTheme.id) return;
+      state.currentTheme=studyTheme;
+      state.hasStartedPlay=true;
+      AudioSystem.playCoin();
+      state.clawState='IDLE'; state.clawY=56;state.grabbedDoll=null;state.willSlip=false;state.particles=[];
+      state.moveLeft=false;state.moveRight=false;
+      resizeCanvas(); state.clawX=Math.min(state.clawMaxX,state.clawMinX+40);
+      setControlsDisabled(false);
+      generateDollsForCurrentTheme();
+      showToast('🎮 開始挑戰「'+studyTheme.name+'」');
+    }
+    btnStudyPrev.addEventListener('click',()=>{ if (studyPage>0) {studyPage--;renderStudyPage();} });
+    btnStudyNext.addEventListener('click',()=>{ if (!btnStudyNext.disabled) {studyPage++;renderStudyPage();} });
+    btnStartGame.addEventListener('click',beginStudyGame);
+    document.getElementById('btnStudyBack').addEventListener('click',()=>{closeStudySpace();openThemesModal();});
+    document.getElementById('btnStudy').addEventListener('click',()=>openStudySpace(state.currentTheme,state.hasStartedPlay));
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(()=>{
+        if (visibleModal(modalStudy)) {
+          const next=studyLayout();
+          if(next.cols!==studyColumns||next.rows!==studyRows)renderStudyPage();
+        }
+      }).observe(studyGrid);
+    }
+    let studyResizeTimer;
+    function scheduleStudyResize(){
+      if (!visibleModal(modalStudy)) return;
+      requestAnimationFrame(()=>{if(visibleModal(modalStudy))renderStudyPage();});
+      clearTimeout(studyResizeTimer);
+      studyResizeTimer=setTimeout(()=>{if(visibleModal(modalStudy))renderStudyPage();},180);
+    }
+    window.addEventListener('resize',scheduleStudyResize);
+    if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleStudyResize);
 
     function openLearnModal(item) {
       document.getElementById('cardDollImg').src = getCuteDollDataURL(item, state.currentTheme.id);
@@ -2054,7 +2356,7 @@ SOFTWARE.
     function bindHoldButton(btn, onPress, onRelease) {
       let active = null;
       const start = (e) => {
-        if (btn.disabled || active !== null || e.button !== 0) return;
+        if (!state.hasStartedPlay || btn.disabled || active !== null || e.button !== 0) return;
         e.preventDefault();
         active = e.pointerId;
         try { btn.setPointerCapture(active); } catch (_) {}
@@ -2101,17 +2403,18 @@ SOFTWARE.
       const anyModalOpen =
         !modalThemes.classList.contains('hidden') ||
         !modalLearn.classList.contains('hidden') ||
-        !modalCollection.classList.contains('hidden');
+        !modalCollection.classList.contains('hidden') ||
+        !modalStudy.classList.contains('hidden');
 
       if (anyModalOpen) {
-        if ((e.key === 'Enter' || e.key === ' ') && !modalLearn.classList.contains('hidden')) {
+        if ((e.key === 'Enter' || e.key === ' ') && !modalLearn.classList.contains('hidden') && e.target.tagName !== 'BUTTON') {
           e.preventDefault();
           closeLearnModalAndNext();
         }
         return;
       }
 
-      if (state.clawState !== 'IDLE') return;
+      if (!state.hasStartedPlay || state.clawState !== 'IDLE') return;
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
         e.preventDefault();
         state.moveLeft = true;
@@ -2145,17 +2448,14 @@ SOFTWARE.
     });
 
     document.getElementById('btnSkip').addEventListener('click', () => {
-      if (state.clawState !== 'IDLE') return;
+      if (!state.hasStartedPlay || state.clawState !== 'IDLE') return;
       showToast('🔄 已重新生成可愛娃娃並更換題目！');
       generateDollsForCurrentTheme();
     });
 
     elBtnToggleMode.addEventListener('click', () => {
-      state.listeningOnlyMode = !state.listeningOnlyMode;
+      state.showChineseHint = !state.showChineseHint;
       updateModeVisibility();
-      if (state.listeningOnlyMode && state.targetItem) {
-        AudioSystem.speakVietnamese(state.targetItem.vi);
-      }
     });
 
     document.getElementById('btnMute').addEventListener('click', (e) => {
@@ -2166,7 +2466,7 @@ SOFTWARE.
     });
 
     document.getElementById('btnOpenThemes').addEventListener('click', openThemesModal);
-    document.getElementById('btnCloseThemes').addEventListener('click', closeThemesModal);
+    document.getElementById('btnCloseThemes').addEventListener('click', () => {closeThemesModal(); if (!state.hasStartedPlay) openStudySpace(state.currentTheme,false);});
     document.getElementById('btnNextRound').addEventListener('click', closeLearnModalAndNext);
     document.getElementById('btnOpenCollection').addEventListener('click', openCollectionModal);
     document.getElementById('btnCloseCollection').addEventListener('click', closeCollectionModal);
@@ -2256,7 +2556,8 @@ SOFTWARE.
       resizeCanvas();
       updateStatsUI();
       renderThemeGrid();
-      generateDollsForCurrentTheme();
+      updateModeVisibility();
+      setControlsDisabled(true);
       gameLoop();
     };
   </script>
