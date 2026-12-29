@@ -503,6 +503,14 @@
       .section-title { font-size: 1.7rem; }
       .map-viewport { height: 450px; }
     }
+  
+    .teaching-portal-top { display:flex; justify-content:center; margin:10px auto; padding:0 12px; }
+    .teaching-portal-top a { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:10px 24px; border-radius:9px; background:#176b43; color:#fff; text-decoration:none; font-size:1.05rem; font-weight:700; box-shadow:0 2px 5px #176b4330; transition:background .2s; }
+    .teaching-portal-top a:hover { background:#105638; }
+    .teaching-portal-top a:focus-visible { outline:3px solid #e9a52b; outline-offset:3px; }
+    .portal-symbol { font-size:1.15rem; }
+    .portal-enter { font-size:1.1rem; }
+    @media(max-width:600px) { .teaching-portal-top a { padding:9px 18px; font-size:1rem; } }
   </style>
 </head>
 
@@ -521,6 +529,16 @@
       </nav>
     </div>
   </header>
+
+  <!-- 一站式教學網：首頁主要入口 -->
+  <div class="teaching-portal-top">
+    <a href="https://yezi-viet12-bai1.saiyalee.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+      <span class="portal-symbol" aria-hidden="true">📚</span>
+      <span class="portal-copy">一站式教學網</span>
+      <span class="portal-enter" aria-hidden="true">→</span>
+    </a>
+  </div>
+
 
   <!-- 首頁橫幅 -->
   <section id="home" class="hero"></section>
